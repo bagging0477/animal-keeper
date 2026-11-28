@@ -72,16 +72,16 @@ public class AudioManager : MonoBehaviour
     [SerializeField] private AudioClip villageMusicClip;
 
     [Header("클립별 볼륨 보정 (원본 파일 음량 차이 보정용)")]
-    [SerializeField, Range(0f, 1f)] private float pickupVolume = 0.32f;
+    [SerializeField, Range(0f, 1f)] private float pickupVolume = 1f; // handleSmallLeather 파일을 +9.1dB 키워 볼륨 1에서 약 -19dB
     [SerializeField, Range(0f, 1f)] private float hitVolume = 1f;
     [SerializeField, Range(0f, 1f)] private float netSwingVolume = 0.48f;
     [SerializeField, Range(0f, 1f)] private float tranquilizerShotVolume = 0.9f;
     [SerializeField, Range(0f, 1f)] private float monsterChaseVolume = 0.56f;
     [SerializeField, Range(0f, 1f)] private float daySuccessVolume = 0.4f;
     [SerializeField, Range(0f, 1f)] private float dayFailVolume = 0.19f;
-    [Tooltip("타격 효과음 볼륨. 원본 평균 음량을 재서 마취총 발사음·피격음과 비슷하게 맞춘 값이다(폭발·코뿔소는 조금 크게).")]
-    [SerializeField, Range(0f, 1f)] private float dartHitVolume = 0.16f;
-    [SerializeField, Range(0f, 1f)] private float netHitVolume = 0.31f;
+    [Tooltip("타격 효과음 볼륨. 원본 평균 음량을 재서 마취총 발사음·피격음과 비슷하게 맞춘 값이다(폭발·코뿔소는 조금 크게). 다트·포획망 명중은 50ms 최대 RMS(채널 평균) 약 -19dB로 맞췄다.")]
+    [SerializeField, Range(0f, 1f)] private float dartHitVolume = 0.33f;
+    [SerializeField, Range(0f, 1f)] private float netHitVolume = 0.41f;
     [SerializeField, Range(0f, 1f)] private float bombExplosionVolume = 0.38f;
     [SerializeField, Range(0f, 1f)] private float monsterDownVolume = 0.30f;
     [SerializeField, Range(0f, 1f)] private float rhinoWallVolume = 0.48f;

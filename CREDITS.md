@@ -25,9 +25,9 @@
 
 ## 소리
 
-- **Impact Sounds** by Kenney — 다트 명중(impactSoft_medium_000), 몬스터 쓰러짐(impactSoft_heavy_000), 코뿔소 벽 충돌(impactWood_heavy_000), 마을 시간대 바뀜 종소리(impactBell_heavy_000), 발소리(footstep_grass·concrete·wood·carpet 000·003). CC0.
+- **Impact Sounds** by Kenney — 다트 명중(impactSoft_medium_001), 몬스터 쓰러짐(impactSoft_heavy_000), 코뿔소 벽 충돌(impactWood_heavy_000), 마을 시간대 바뀜 종소리(impactBell_heavy_000), 발소리(footstep_grass·concrete·wood·carpet 000·003). CC0.
   - https://kenney.nl/assets/impact-sounds
-- **RPG Audio** by Kenney — 포획망 명중(dropLeather), 기본 줍기 소리(handleSmallLeather), 박쥐 경고음(cloth4), 소리반응형 공격(knifeSlice), 카드 닫기(bookClose), 도감 열기·넘기기(bookFlip2, 크기 +17.3dB 보정). CC0.
+- **RPG Audio** by Kenney — 포획망 명중(dropLeather), 기본 줍기 소리(handleSmallLeather, 크기 +9.1dB 보정), 박쥐 경고음(cloth4, 크기 +12.8dB 보정), 소리반응형 공격(knifeSlice), 카드 닫기(bookClose), 도감 열기·넘기기(bookFlip2, 크기 +17.3dB 보정). CC0.
   - https://kenney.nl/assets/rpg-audio
 - **Sci-fi Sounds** by Kenney — 폭탄 폭발(lowFrequency_explosion_001), 지뢰 폭발(explosionCrunch_000). CC0.
   - https://kenney.nl/assets/sci-fi-sounds
