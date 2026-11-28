@@ -14,6 +14,9 @@ public class PlayerMovement : MonoBehaviour
     private float currentSpeed;
     private float exhaustionTimer;
     private float sprintSoundTimer;
+    private Vector2 lastFootstepPosition;
+    private bool footstepTracking;
+    private float footstepDistance = -1f;
 
     /// <summary>마우스가 가리키는 방향(월드 기준, 정규화된 벡터). 무기 조준, 시야 범위 등에서 사용하세요.</summary>
     public Vector2 LookDirection { get; private set; } = Vector2.up;
@@ -164,8 +167,43 @@ public class PlayerMovement : MonoBehaviour
         LookDirection = direction.normalized;
     }
 
+    private float FootstepStride => config != null ? Mathf.Max(0.1f, config.footstepStrideLength) : 1.6f;
+
+    // 들리는 발소리: 실제로 움직인 거리를 세어 footstepStrideLength마다 한 번 AudioManager.PlayFootstep(발밑 바닥에 맞는 걷기·달리기 소리)을 낸다.
+    // 거리로 세므로 간격이 걷기·달리기 속도(클래스·패시브 배율 포함)에 맞춰지고, 벽에 막혀 제자리면 소리가 나지 않는다.
+    // 몬스터가 듣는 SoundEvents(UpdateSprintSound)와는 따로다 - 이 소리는 Emit하지 않는다.
+    private void UpdateFootsteps()
+    {
+        Vector2 position = rb.position;
+        float stride = FootstepStride;
+        if (!footstepTracking || footstepDistance < 0f)
+        {
+            lastFootstepPosition = position;
+            footstepTracking = true;
+            footstepDistance = stride * 0.5f;
+            return;
+        }
+
+        float moved = Vector2.Distance(position, lastFootstepPosition);
+        lastFootstepPosition = position;
+        // 멈추면 다음 걸음은 반 걸음만 가면 바로 나게 되돌린다(걷기 시작하자마자 첫 발소리).
+        if (moveInput.sqrMagnitude <= 0.0001f)
+        {
+            footstepDistance = stride * 0.5f;
+            return;
+        }
+        // 장면 이동·위치 옮기기처럼 한 번에 크게 옮겨진 것은 걸음으로 세지 않는다.
+        if (moved > SprintSpeed * Time.fixedDeltaTime * 3f + 0.01f) return;
+
+        footstepDistance += moved;
+        if (footstepDistance < stride) return;
+        footstepDistance = Mathf.Min(footstepDistance - stride, stride);
+        AudioManager.Instance?.PlayFootstep(position, IsSprinting);
+    }
+
     private void FixedUpdate()
     {
+        UpdateFootsteps();
         rb.MovePosition(rb.position + moveInput * currentSpeed * Time.fixedDeltaTime);
 
         // 몸통 스프라이트(player_base.png)가 기본적으로 +X(오른쪽) 방향을 바라보도록 그려져 있어서,

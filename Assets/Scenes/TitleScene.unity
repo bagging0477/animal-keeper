@@ -3698,6 +3698,51 @@ MonoBehaviour:
   bombExplosionClip: {fileID: 8300000, guid: 31eb70ce71a9806489295dd5bced7ee8, type: 3}
   monsterDownClip: {fileID: 8300000, guid: 1cc85ef0370ecf44d8d7f310d3269bcc, type: 3}
   rhinoWallClip: {fileID: 8300000, guid: a170e6e7d67ea7b42ab0b6bf7a8abdb9, type: 3}
+  rhinoChargeClip: {fileID: 8300000, guid: 78a3bed68c1c47f5a392bf6b46462c4e, type: 3}
+  porcupineRattleClip: {fileID: 8300000, guid: f5b19db346b4437ab4e2da165522eeb7, type: 3}
+  mineExplosionClip: {fileID: 8300000, guid: c3611350956b4537b90a0a08de8fbd5c, type: 3}
+  wolfAttackClip: {fileID: 8300000, guid: 6078255794fb44d98ef8d408b1157852, type: 3}
+  soundReactiveAttackClip: {fileID: 8300000, guid: 2528c67699b4470cbe5f9668b6e2b0c2, type: 3}
+  batAttackClip: {fileID: 8300000, guid: 2627649f5c704f958fa53d19fd7ed765, type: 3}
+  animalDeliverClip: {fileID: 8300000, guid: 764f90b6419b4b8f8b5983241326edaf, type: 3}
+  playerDeathClip: {fileID: 8300000, guid: 68ece56cfed44d93948ba88292be81c3, type: 3}
+  inventoryFullClip: {fileID: 8300000, guid: bcfa8169ce954552b2521cebabfad5c4, type: 3}
+  titleButtonClip: {fileID: 8300000, guid: 62ea12fcf9b84358bee9b9e4a904c314, type: 3}
+  cardCloseClip: {fileID: 8300000, guid: 5bfcc08f9a4c4505a13cf148e868cf91, type: 3}
+  bestiaryPageClip: {fileID: 8300000, guid: 3cc0c070bb6c4f8f8026548bbcadde15, type: 3}
+  villagePhaseClip: {fileID: 8300000, guid: 630e6d88be054ddc8ba4961ed4fe8cc5, type: 3}
+  walkFootstepClip: {fileID: 8300000, guid: b6ddc5e66a0c44afa845cab83118a574, type: 3}
+  runFootstepClip: {fileID: 8300000, guid: a5b19b59dd6c4b149a90cab1f1754434, type: 3}
+  walkFootstepVolume: 0.89
+  runFootstepVolume: 0.91
+  footstepSurfaces:
+  - label: "\uB3CC\uAE38"
+    tiles:
+    - {fileID: 11400000, guid: 5d208106ab918ec45bb937e4b9699684, type: 2}
+    walkClip: {fileID: 8300000, guid: 5efa15b275c242f588c202347b91448b, type: 3}
+    walkVolume: 0.86
+    runClip: {fileID: 8300000, guid: b5ae6bfc0e3b4b58a53676d0c515f909, type: 3}
+    runVolume: 0.93
+  - label: "\uD2B8\uB7ED \uB098\uBB34 \uBC14\uB2E5"
+    tiles:
+    - {fileID: 11400000, guid: 1cca78627cd16664ba088f84ff64e9fa, type: 2}
+    - {fileID: 11400000, guid: 9aaff3d316cdbba4298b6d01f8673dd1, type: 2}
+    - {fileID: 11400000, guid: 6f09404ff3d2abe4e80fb5233ea23765, type: 2}
+    - {fileID: 11400000, guid: d5146e5648990ae4dbca077342b1db4b, type: 2}
+    - {fileID: 11400000, guid: 9a813913fd3798c41bf39522abb4447d, type: 2}
+    - {fileID: 11400000, guid: d46cbfa900dd9fc4eb7e5da84b8ed1a4, type: 2}
+    walkClip: {fileID: 8300000, guid: e4c92797cc764e2eafd3f6d372c8a6df, type: 3}
+    walkVolume: 0.55
+    runClip: {fileID: 8300000, guid: 3d16eb84b446427f91f3ec53ed63953f, type: 3}
+    runVolume: 0.6
+  - label: "\uBCF4\uD638\uC18C \uBB34\uB2AC \uBC14\uB2E5"
+    tiles:
+    - {fileID: 11400000, guid: 9c99abd4c5f64732a4b64d987864b66f, type: 2}
+    - {fileID: 11400000, guid: 2b5b27a349394bb088876ea853e0f877, type: 2}
+    walkClip: {fileID: 8300000, guid: 38d8d660746b4414b3bb9617ca5f66e9, type: 3}
+    walkVolume: 0.93
+    runClip: {fileID: 8300000, guid: e540bb812a1c4d9a9e37560e05933f54, type: 3}
+    runVolume: 0.92
   truckMusicClip: {fileID: 8300000, guid: ad4ec7ad1723afe4d9317be895f10afc, type: 3}
   villageMusicClip: {fileID: 8300000, guid: 8987cf16a6e3214448e044ce50d85443, type: 3}
   pickupVolume: 0.32
@@ -3712,6 +3757,19 @@ MonoBehaviour:
   bombExplosionVolume: 0.38
   monsterDownVolume: 0.3
   rhinoWallVolume: 0.48
+  rhinoChargeVolume: 0.83
+  porcupineRattleVolume: 0.4
+  mineExplosionVolume: 0.33
+  wolfAttackVolume: 0.36
+  soundReactiveAttackVolume: 0.54
+  batAttackVolume: 0.41
+  animalDeliverVolume: 0.23
+  playerDeathVolume: 0.45
+  inventoryFullVolume: 0.61
+  titleButtonVolume: 0.82
+  cardCloseVolume: 0.47
+  bestiaryPageVolume: 1
+  villagePhaseVolume: 0.6
   truckMusicVolume: 0.33
   villageMusicVolume: 0.83
   chaseReleaseDelay: 1.5

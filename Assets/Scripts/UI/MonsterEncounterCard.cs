@@ -229,7 +229,11 @@ public class MonsterEncounterCard : MonoBehaviour
 
         if (showing)
         {
-            if (Time.unscaledTime - shownAt >= MinShowSeconds && DismissPressed()) Close();
+            if (Time.unscaledTime - shownAt >= MinShowSeconds && DismissPressed())
+            {
+                Close();
+                AudioManager.Instance?.PlayCardClose(); // 플레이어가 직접 닫을 때만(씬 이동·게임 오버로 접힐 때는 조용히)
+            }
             return;
         }
 

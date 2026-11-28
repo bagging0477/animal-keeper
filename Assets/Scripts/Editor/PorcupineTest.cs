@@ -19,9 +19,11 @@ using UnityEngine.Tilemaps;
 /// 스폰 목록에는 없으므로 다른 몬스터·동물은 끄고, 시간 소환(VillageMonsterSpawner)도 끈다. 프레임 시간 1/30초 고정.
 /// 1) 가져오기·프리팹: 18장 Single/PPU 32/Point/압축 없음, Visual 배율 2, 그림자·발 정렬, 체력 3, 시체 무게 12(늑대·박쥐는 15 그대로)
 /// 2) 시야 밖(사거리 밖, 벽 뒤)이면 쏘지 않고 idle 4장 반복
-/// 3) 시야에 들어오면 raise-01~03(마지막 장 유지) → 0.8초 뒤 3발(플레이어 방향 기준 30도 부채꼴) → shoot-01~03 → idle
-/// 4) 발사 간격 2.5초 / 5) 가시 피해 20(맞으면 사라짐)·속도 9·사거리 8 / 6) 벽에 막힘
-/// 7) 기절·마취 중에는 예고·발사 안 함 / 8) 포획망·다트·지뢰·폭탄 피해와 기절·마취가 늑대와 같음
+/// 3) 시야에 들어오면 raise-01~03(마지막 장 유지) + 가시 준비 소리(SFX 그룹) → 소리 속 "탁" 시각(porcupineShotTimes)마다 그 순간 플레이어 방향으로 한 발씩
+///    (발마다 shoot-02가 발사 프레임에, 발 사이가 길면 raise-03으로 돌아감) → 마지막 발 뒤 idle
+/// 4) 발사 간격 2.5초(첫 발부터 첫 발) / 5) 가시 피해 20(맞으면 사라짐, 소리 한 번에 여러 발이 맞아도 피해는 한 발)·속도 9·사거리 8,
+///    쏘는 중 플레이어가 시야 밖으로 나가면 소리를 끊고 남은 발을 접음 / 6) 벽에 막힘(벽이 가리면 남은 발도 접음)
+/// 7) 기절·마취 중에는 예고·발사 안 함(하던 예고·발사는 소리와 함께 접음) / 8) 포획망·다트·지뢰·폭탄 피해와 기절·마취가 늑대와 같음
 /// 9) 체력 3: 포획망 5번(0.6 x 5)에 쓰러지고, 쓰러진 뒤 안 쏨, E로 회수(무게 12)
 /// 실제 렌더: Logs/Porcupine/porcupine_sheet.png (대기, 예고, 발사, 날아가는 가시, 피격, 쓰러짐과 그림자, Field에서 늑대·동물 옆)
 /// 결과: Logs/PorcupineTest.txt / batchmode: -executeMethod PorcupineTest.RunBatch (통과면 0 아니면 1, 그림 때문에 -nographics 없이)
@@ -245,7 +247,7 @@ public static class PorcupineTest
         wolfPrefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Prefabs/Monsters/PatrolMonster.prefab");
         batPrefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Prefabs/Monsters/BatMonster.prefab");
 
-        sb.AppendLine($"설정: 시야 {config.porcupineSightRange}칸, 예고 {config.porcupineWindupDuration}초, 간격 {config.porcupineVolleyInterval}초, {config.porcupineQuillCount}발 {config.porcupineSpreadAngle}도, " +
+        sb.AppendLine($"설정: 시야 {config.porcupineSightRange}칸, 발사 시각 {string.Join("/", config.porcupineShotTimes.Select(t => t.ToString("0.00")))}초({config.porcupineShotTimes.Length}발), 간격 {config.porcupineVolleyInterval}초, " +
                       $"가시 피해 {config.porcupineQuillDamage} 사거리 {config.porcupineQuillRange} 속도 {config.porcupineQuillSpeed}, 시체 무게 {config.porcupineCorpseWeight} / " +
                       $"플레이어(트래퍼) 최대 체력 {GameManager.MaxHealth}");
 
@@ -378,68 +380,107 @@ public static class PorcupineTest
         Check(p.VolleysFired == 0 && PorcupineQuill.Active.Count == 0 && p.CurrentPhase == PorcupineMonsterAI.Phase.Idle,
             $"5칸 앞이지만 사이에 벽: 3초 동안 예고·발사 없음 (발사 {p.VolleysFired}회)");
 
-        // 3) 시야에 들어오면 예고 0.8초 뒤 3발
-        sb.AppendLine("\n== 3. 시야에 들어오면 가시를 세우고(예고) 0.8초 뒤 3발, 30도 부채꼴");
+        // 3) 시야에 들어오면 가시를 세우고(예고) 가시 준비 소리를 튼다. 소리 속 "탁" 시각(porcupineShotTimes)마다 한 발씩.
+        float[] times = config.porcupineShotTimes;
+        float shotTol = FrameTime + 0.002f; // 시각이 프레임(1/30초) 사이에 있으면 그 시각이 지난 첫 프레임에 쏜다
+        sb.AppendLine($"\n== 3. 시야에 들어오면 가시를 세우고(예고) 가시 준비 소리를 틀고, 소리 속 {times.Length}번의 \"탁\"({string.Join(", ", times.Select(t => t.ToString("0.00")))}초)마다 한 발씩");
         RemoveWall(wall);
         ResetPlayerHealth();
         float opened = Time.time;
         List<string> seq = new List<string>();
-        bool capturedRaise = false;
+        bool capturedRaise = false, capturedFlight = false;
         int heldFrames = 0;
-        for (int i = 0; i < 60 && p.VolleysFired == 0; i++)
+        List<float> shotOffsets = new List<float>();
+        List<float> shotAngles = new List<float>();
+        List<string> shotSprites = new List<string>();
+        HashSet<PorcupineQuill> known = new HashSet<PorcupineQuill>();
+        List<PorcupineQuill> volley = new List<PorcupineQuill>();
+        PorcupineQuill first = null;
+        float lastTraveled = 0f, speedStep = -1f;
+        int seenShots = p.ShotsFired, pendingShotSprite = -1;
+        bool rattleStarted = false;
+        int maxFrames = Mathf.CeilToInt(times[times.Length - 1] / FrameTime) + 40;
+        for (int i = 0; i < maxFrames && p.ShotsFired < times.Length; i++)
         {
             yield return WaitFrames(1);
             string n = SpriteName(p);
             if (seq.Count == 0 || seq[seq.Count - 1] != n) seq.Add(n);
-            if (n == "raise-03") heldFrames++;
+            if (p.CurrentPhase != PorcupineMonsterAI.Phase.Idle && p.RattlePlaying) rattleStarted = true;
+            if (p.ShotsFired == 0 && n == "raise-03") heldFrames++;
             if (!capturedRaise && n == "raise-03" && heldFrames >= 5) { capturedRaise = true; CaptureAround(p, "2 WINDUP RAISE-03", 1.6f); }
+            if (pendingShotSprite >= 0) { if (n == "shoot-02") shotSprites[pendingShotSprite] = n; pendingShotSprite = -1; } // 발사 바로 다음 프레임까지 본다
+            if (first != null)
+            {
+                if (lastTraveled > 0f && speedStep < 0f) speedStep = first.Traveled - lastTraveled;
+                lastTraveled = first.Traveled;
+            }
+            if (p.ShotsFired == seenShots) continue;
+            seenShots = p.ShotsFired;
+            Vector2 toPlayer = (Vector2)player.transform.position - p.MuzzlePosition;
+            foreach (PorcupineQuill q in PorcupineQuill.Active)
+            {
+                if (!known.Add(q)) continue;
+                volley.Add(q);
+                shotAngles.Add(Vector2.SignedAngle(toPlayer, q.Direction));
+                if (first == null) first = q;
+            }
+            shotOffsets.Add(p.LastShotTime - p.WindupStartTime);
+            shotSprites.Add(n);
+            if (n != "shoot-02") pendingShotSprite = shotSprites.Count - 1;
+            if (n == "shoot-02" && panels.All(x => x.label != "3 SHOOT-02")) CaptureAround(p, "3 SHOOT-02", 1.6f);
+            if (!capturedFlight && p.ShotsFired >= 3) { capturedFlight = true; CaptureWide(p.MuzzlePosition, (Vector2)player.transform.position, "4 SPINES IN FLIGHT"); }
         }
-        float windup = p.LastFireTime - p.WindupStartTime;
         Check(p.WindupStartTime >= opened - 0.001f && p.WindupStartTime - opened <= FrameTime + 0.001f,
             $"벽을 치운 다음 프레임에 예고 시작 ({(p.WindupStartTime - opened) / FrameTime:0}프레임 뒤)");
-        Check(Mathf.Abs(windup - config.porcupineWindupDuration) <= TimeTol, $"예고 시작 → 발사 {windup:F3}초 (기대 {config.porcupineWindupDuration}초)");
-        List<PorcupineQuill> volley = PorcupineQuill.Active.ToList();
-        Vector2 toPlayer = (Vector2)player.transform.position - p.MuzzlePosition;
-        float[] angles = volley.Select(q => Vector2.SignedAngle(toPlayer, q.Direction)).OrderBy(x => x).ToArray();
-        Check(volley.Count == config.porcupineQuillCount, $"한 번에 {volley.Count}발 (기대 {config.porcupineQuillCount})");
-        Check(angles.Length == 3 && Mathf.Abs(angles[0] + 15f) < 0.5f && Mathf.Abs(angles[1]) < 0.5f && Mathf.Abs(angles[2] - 15f) < 0.5f,
-            $"플레이어 방향 기준 각도 {string.Join(", ", angles.Select(x => x.ToString("F1")))}도 (기대 −15, 0, +15 = 30도 부채꼴)");
-        Check(volley.All(q => Vector2.Distance(q.Origin, p.MuzzlePosition) < 0.01f), $"가시가 몸 가운데(땅 위치 + {p.MuzzlePosition - (Vector2)new Vector2(p.transform.position.x, p.transform.position.z)})에서 나간다");
+        AudioSource rattle = p.GetComponent<AudioSource>();
+        Check(AudioManager.Instance == null || (rattle != null && rattle.clip != null && rattle.clip.name == "porcupine_quill_rattle" &&
+                                                rattle.outputAudioMixerGroup != null && rattle.outputAudioMixerGroup.name == "SFX"),
+            $"예고 시작에 가시 준비 소리를 SFX 그룹으로 튼다 (클립 {(rattle != null && rattle.clip != null ? rattle.clip.name : "없음")}, " +
+            $"그룹 {(rattle != null && rattle.outputAudioMixerGroup != null ? rattle.outputAudioMixerGroup.name : "없음")}, 재생 확인 {rattleStarted})");
+        bool timesOk = shotOffsets.Count == times.Length && shotOffsets.Select((t, k) => t >= times[k] - 0.001f && t <= times[k] + shotTol).All(x => x);
+        Check(timesOk, $"예고 시작 → 발사 {string.Join(", ", shotOffsets.Select(t => t.ToString("F3")))}초 (기대 {string.Join(", ", times.Select(t => t.ToString("F2")))}초, 각 +1프레임 안)");
+        Check(volley.Count == times.Length && p.ShotsThisVolley == times.Length && p.VolleysFired == 1,
+            $"한 번에 {volley.Count}발을 한 발씩 (기대 {times.Length}발, 발사 횟수 {p.VolleysFired}회)");
+        Check(shotAngles.Count == times.Length && shotAngles.All(a => Mathf.Abs(a) < 0.5f),
+            $"발마다 그 순간 플레이어 방향으로 (각도 {string.Join(", ", shotAngles.Select(x => x.ToString("F1")))}도)");
+        Check(volley.All(q => q == null || Vector2.Distance(q.Origin, p.MuzzlePosition) < 0.01f), $"가시가 몸 가운데(땅 위치 + {p.MuzzlePosition - (Vector2)new Vector2(p.transform.position.x, p.transform.position.z)})에서 나간다");
 
         // 발사 뒤 그림과 날아가는 가시
-        PorcupineQuill center = volley.OrderBy(q => Mathf.Abs(Vector2.SignedAngle(toPlayer, q.Direction))).FirstOrDefault();
-        float lastTraveled = 0f, speedStep = -1f;
         for (int i = 0; i < 30; i++)
         {
             yield return WaitFrames(1);
             string n = SpriteName(p);
             if (seq[seq.Count - 1] != n) seq.Add(n);
-            if (i == 0 && n == "shoot-02") CaptureAround(p, "3 SHOOT-02", 1.6f);
-            if (i == 1 && panels.All(x => x.label != "3 SHOOT-02") && n == "shoot-02") CaptureAround(p, "3 SHOOT-02", 1.6f);
-            if (i == 5) CaptureWide(p.MuzzlePosition, (Vector2)player.transform.position, "4 SPINES IN FLIGHT");
-            if (center != null)
+            if (pendingShotSprite >= 0) { if (n == "shoot-02") shotSprites[pendingShotSprite] = n; pendingShotSprite = -1; }
+            if (first != null)
             {
-                if (lastTraveled > 0f && speedStep < 0f) speedStep = center.Traveled - lastTraveled;
-                lastTraveled = center.Traveled;
+                if (lastTraveled > 0f && speedStep < 0f) speedStep = first.Traveled - lastTraveled;
+                lastTraveled = first.Traveled;
             }
         }
         // 예고를 시작한 그 프레임에는 그림 갱신 순서에 따라 아직 idle이 보일 수 있어 앞쪽 idle은 뺀다.
+        // 30프레임을 더 보면 다음 예고(raise-01)가 시작될 수 있어 이번 예고까지만 본다.
         List<string> core = seq.SkipWhile(x => x.StartsWith("idle-")).ToList();
+        int nextWindup = core.IndexOf("raise-01", 1);
+        if (nextWindup > 0) core = core.Take(nextWindup).ToList();
         string seqText = string.Join(" → ", core);
-        Check(core.Take(3).SequenceEqual(new[] { "raise-01", "raise-02", "raise-03" }) &&
-              core.Skip(3).Take(3).SequenceEqual(new[] { "shoot-01", "shoot-02", "shoot-03" }) && core.Skip(6).Any() && core.Skip(6).All(x => x.StartsWith("idle-")),
+        Check(core.Take(3).SequenceEqual(new[] { "raise-01", "raise-02", "raise-03" }) && core.Skip(3).FirstOrDefault() == "shoot-01" &&
+              core.Count(x => x == "shoot-02") >= times.Length - 1 && core.Last().StartsWith("idle-") &&
+              core[core.FindLastIndex(x => !x.StartsWith("idle-"))] == "shoot-03",
             $"그림 순서: {seqText}");
-        Check(heldFrames >= 10, $"raise-03을 {heldFrames}프레임({heldFrames * FrameTime:F2}초) 유지 = 예고");
-        Check(panels.Any(x => x.label == "3 SHOOT-02"), "발사 프레임(또는 바로 다음 프레임)에 shoot-02");
+        Check(heldFrames >= 10, $"첫 발 전 raise-03을 {heldFrames}프레임({heldFrames * FrameTime:F2}초) 유지 = 예고");
+        Check(shotSprites.Count == times.Length && shotSprites.All(x => x == "shoot-02"), $"발마다 발사 프레임(또는 바로 다음 프레임)에 shoot-02 ({string.Join(", ", shotSprites)})");
+        int firstShootIndex = core.IndexOf("shoot-01");
+        Check(firstShootIndex >= 0 && core.Skip(firstShootIndex).Contains("raise-03"), "발 사이가 길면 다시 가시를 세운 자세(raise-03)로 돌아간다");
 
-        // 5) 피해·속도: 가운데 가시가 플레이어에 맞고 사라짐
+        // 5) 피해·속도: 첫 가시가 플레이어에 맞고 사라지고, 같은 소리의 나머지 가시는 맞아도 피해가 없다
         sb.AppendLine("\n== 5. 가시 피해·속도·사거리");
         Check(Mathf.Abs(speedStep - config.porcupineQuillSpeed * FrameTime) < 0.001f, $"한 프레임에 {speedStep:F3}칸 = 속도 {speedStep / FrameTime:F2} (기대 {config.porcupineQuillSpeed})");
-        Check(center == null && lastTraveled > 5f - 0.45f - 0.35f && lastTraveled < 5f, $"가운데 가시가 5칸 앞 플레이어에 맞고 사라짐 (사라지기 전 {lastTraveled:F2}칸)");
-        Check(GameManager.MaxHealth - gm.Health == config.porcupineQuillDamage,
-            $"플레이어 체력 {GameManager.MaxHealth} → {gm.Health} (가운데 1발 = 피해 {config.porcupineQuillDamage}, 양옆 2발은 5칸에서 1.3칸 비켜 감)");
+        Check(first == null && lastTraveled > 5f - 0.45f - 0.35f && lastTraveled < 5f, $"첫 가시가 5칸 앞 플레이어에 맞고 사라짐 (사라지기 전 {lastTraveled:F2}칸)");
+        Check(volley.All(q => q == null) && GameManager.MaxHealth - gm.Health == config.porcupineQuillDamage,
+            $"플레이어 체력 {GameManager.MaxHealth} → {gm.Health} ({times.Length}발 모두 플레이어에 닿아도 소리 한 번에 피해 {config.porcupineQuillDamage} 한 발만)");
 
-        // 4) 발사 간격 2.5초
+        // 4) 발사 간격 2.5초 (예고 시작부터 다음 예고 시작까지 = 첫 발부터 첫 발까지)
         sb.AppendLine("\n== 4. 발사 간격");
         List<float> fireTimes = new List<float> { p.LastFireTime };
         int seen = p.VolleysFired;
@@ -449,17 +490,18 @@ public static class PorcupineTest
             if (p.VolleysFired != seen) { seen = p.VolleysFired; fireTimes.Add(p.LastFireTime); ResetPlayerHealth(); }
         }
         float[] gaps = fireTimes.Zip(fireTimes.Skip(1), (x, y) => y - x).ToArray();
-        Check(gaps.Length == 2 && gaps.All(g => Mathf.Abs(g - config.porcupineVolleyInterval) <= TimeTol),
-            $"발사 사이 {string.Join(", ", gaps.Select(g => g.ToString("F3")))}초 (기대 {config.porcupineVolleyInterval}초)");
+        Check(gaps.Length == 2 && gaps.All(g => Mathf.Abs(g - config.porcupineVolleyInterval) <= shotTol),
+            $"첫 발 사이 {string.Join(", ", gaps.Select(g => g.ToString("F3")))}초 (기대 {config.porcupineVolleyInterval}초)");
 
-        // 5) 사거리: 쏘자마자 플레이어가 옆으로 비키면 가운데 가시는 8칸 날아가 사라진다
+        // 5) 사거리: 첫 발을 쏘자마자 플레이어가 시야(사거리) 밖으로 비키면 남은 발은 접고, 쏜 가시는 8칸 날아가 사라진다
         sb.AppendLine("\n== 5. (이어서) 사거리");
-        PlacePlayer(muzzle + dir * 5f + perp * 3f, lookDeg);
+        PlacePlayer(muzzle + dir * 5f + perp * 7f, lookDeg); // 몸 가운데에서 8.6칸 = 시야 밖
         PorcupineQuill free = PorcupineQuill.Active.OrderBy(q => Mathf.Abs(Vector2.SignedAngle(dir, q.Direction))).FirstOrDefault();
         Vector2 freeOrigin = free != null ? free.Origin : Vector2.zero, freeDir = free != null ? free.Direction : Vector2.zero;
         float freeTraveled = 0f;
         Vector2 freeLast = Vector2.zero;
         int hpBefore = gm.Health;
+        int shotsBefore = p.ShotsFired;
         for (int i = 0; i < 45 && free != null; i++)
         {
             freeTraveled = free.Traveled;
@@ -472,6 +514,8 @@ public static class PorcupineTest
               Vector2.Distance(freeLast, freeOrigin + freeDir * freeTraveled) < 0.01f,
             $"아무것도 안 맞은 가시는 {freeTraveled:F3}칸까지 곧게 날아간 다음 프레임(남은 {config.porcupineQuillRange - freeTraveled:F3}칸)에 사라짐 = 사거리 {config.porcupineQuillRange}");
         Check(gm.Health == hpBefore, "비킨 플레이어는 맞지 않음");
+        Check(p.ShotsFired == shotsBefore && p.ShotsThisVolley == 1 && p.CurrentPhase == PorcupineMonsterAI.Phase.Idle && !p.RattlePlaying,
+            $"플레이어가 시야에서 사라지면 소리를 끊고 남은 발을 접음 (이번에 쏜 {p.ShotsThisVolley}발, 소리 재생 {p.RattlePlaying})");
 
         // 6) 벽에 막힘
         sb.AppendLine("\n== 6. 벽에 막힘");
@@ -487,8 +531,9 @@ public static class PorcupineTest
             foreach (PorcupineQuill q in blocked) if (q != null) lastT[q] = q.Traveled;
             yield return WaitFrames(1);
         }
-        Check(blocked.Count == 3 && blocked.All(q => q == null) && lastT.Values.All(t => t < 2.5f / Mathf.Cos(15f * Mathf.Deg2Rad)),
-            $"2.5칸 앞 벽에 3발 모두 막혀 사라짐 (사라지기 전 {string.Join(", ", lastT.Values.Select(t => t.ToString("F2")))}칸)");
+        Check(blocked.Count == 1 && blocked.All(q => q == null) && lastT.Values.All(t => t < 2.5f),
+            $"첫 발을 쏜 뒤 2.5칸 앞에 벽: 그 가시가 벽에 막혀 사라짐 (사라지기 전 {string.Join(", ", lastT.Values.Select(t => t.ToString("F2")))}칸)");
+        Check(p.ShotsThisVolley == 1 && PorcupineQuill.Active.Count == 0, $"벽 뒤로 가려지면 남은 발은 쏘지 않음 (이번에 쏜 {p.ShotsThisVolley}발)");
         Check(gm.Health == GameManager.MaxHealth, $"벽 뒤 플레이어 체력 그대로 ({gm.Health})");
         RemoveWall(wall);
 
@@ -496,23 +541,25 @@ public static class PorcupineTest
         sb.AppendLine("\n== 7. 기절·마취 중에는 예고·발사 안 함");
         for (int i = 0; i < 120 && p.CurrentPhase != PorcupineMonsterAI.Phase.Windup; i++) yield return WaitFrames(1);
         yield return WaitFrames(12);
-        int v0 = p.VolleysFired;
+        int v0 = p.VolleysFired, s0 = p.ShotsFired;
         p.Health.Stun(1f);
         yield return WaitFrames(1);
-        bool cancelled = p.CurrentPhase == PorcupineMonsterAI.Phase.Idle;
+        bool cancelled = p.CurrentPhase == PorcupineMonsterAI.Phase.Idle && !p.RattlePlaying;
         bool firedWhileStunned = false;
-        for (int i = 0; i < 28; i++) { yield return WaitFrames(1); if (p.VolleysFired != v0 || PorcupineQuill.Active.Count > 0) firedWhileStunned = true; }
-        Check(cancelled && !firedWhileStunned, $"예고 0.4초째 기절(1초): 예고를 접고 기절 동안 발사 없음 (기절 그림 {SpriteName(p)})");
+        for (int i = 0; i < 28; i++) { yield return WaitFrames(1); if (p.VolleysFired != v0 || p.ShotsFired != s0 || PorcupineQuill.Active.Count > 0) firedWhileStunned = true; }
+        Check(cancelled && !firedWhileStunned, $"예고 0.4초째 기절(1초): 예고와 소리를 접고 기절 동안 발사 없음 (기절 그림 {SpriteName(p)})");
         float stunEnd = Time.time;
         for (int i = 0; i < 60 && p.VolleysFired == v0; i++) yield return WaitFrames(1);
-        Check(p.VolleysFired == v0 + 1 && Mathf.Abs(p.LastFireTime - p.WindupStartTime - config.porcupineWindupDuration) <= TimeTol && p.WindupStartTime >= stunEnd - 0.001f,
-            $"기절이 풀리면 처음부터 다시 예고 → {p.LastFireTime - p.WindupStartTime:F3}초 뒤 발사");
+        float firstOffset = p.LastFireTime - p.WindupStartTime;
+        Check(p.VolleysFired == v0 + 1 && firstOffset >= times[0] - 0.001f && firstOffset <= times[0] + shotTol && p.WindupStartTime >= stunEnd - 0.001f,
+            $"기절이 풀리면 처음부터 다시 예고 → {firstOffset:F3}초 뒤 첫 발");
         ResetPlayerHealth();
-        int v1 = p.VolleysFired;
+        int v1 = p.VolleysFired, s1 = p.ShotsFired;
         p.Health.PutToSleep(0f, 3f);
         bool firedWhileAsleep = false;
-        for (int i = 0; i < 88; i++) { yield return WaitFrames(1); if (p.VolleysFired != v1) firedWhileAsleep = true; }
-        Check(p.Health.IsAsleep && !firedWhileAsleep, $"발사 직후 마취 3초: 원래 다음 발사(2.5초)를 지나도록 발사 없음 (잠듦 {p.Health.IsAsleep})");
+        for (int i = 0; i < 88; i++) { yield return WaitFrames(1); if (p.VolleysFired != v1 || p.ShotsFired != s1) firedWhileAsleep = true; }
+        Check(p.Health.IsAsleep && !firedWhileAsleep && p.ShotsThisVolley == 1,
+            $"첫 발 직후 마취 3초: 남은 발을 접고, 원래 다음 발사(2.5초)를 지나도록 발사 없음 (잠듦 {p.Health.IsAsleep}, 이번에 쏜 {p.ShotsThisVolley}발)");
         for (int i = 0; i < 60 && p.VolleysFired == v1; i++) yield return WaitFrames(1);
         Check(p.VolleysFired == v1 + 1, "깨어나면 다시 예고 뒤 발사");
 

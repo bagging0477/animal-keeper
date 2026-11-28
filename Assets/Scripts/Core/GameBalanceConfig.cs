@@ -132,6 +132,11 @@ public class GameBalanceConfig : ScriptableObject
     [Tooltip("플레이어가 스프린트 중일 때 이 주기(초)마다 발소리 SoundEvent를 하나씩 발생시킨다.")]
     public float sprintSoundInterval = 0.5f;
 
+    [Tooltip("들리는 발소리(AudioManager.PlayFootstep) 한 걸음의 거리(칸). 실제로 움직인 거리만큼 세어 이 거리마다 한 번 소리를 내므로, " +
+        "걷기(playerMoveSpeed 3.75칸/초 → 약 0.43초)·달리기(스프린트 배율만큼 빠름 → 약 0.33~0.36초) 간격이 속도에 맞춰 바뀐다. " +
+        "몬스터가 듣는 소리(sprintSoundInterval의 SoundEvents)와는 따로다.")]
+    [Min(0.1f)] public float footstepStrideLength = 1.6f;
+
     [Tooltip("소리를 들은 소리반응형 몬스터가 Investigate 상태에서 한 번에 소리 발생 지점 쪽으로 좁히는 거리 " +
         "비율(0~1, 소리 강도 1.0 기준). 실제 적용 비율은 여기에 그 소리의 강도를 곱한 값이라, 강도가 낮을수록 " +
         "(예: 스프린트 발소리) 한 걸음에 다가가는 거리도 그만큼 작아진다. 소리가 반복되면(동물이 계속 울거나 " +
@@ -702,14 +707,11 @@ public class GameBalanceConfig : ScriptableObject
     public bool porcupineSpawnInLinearMode = false;
     [Tooltip("이 거리(칸) 안에 있고 사이를 벽·장애물이 막지 않으면 플레이어가 호저 시야에 들어온 것으로 본다. 가시 사거리와 같게 시작한다.")]
     public float porcupineSightRange = 8f;
-    [Tooltip("플레이어를 본 뒤 가시를 세우고(예고) 쏘기까지의 시간(초).")]
-    public float porcupineWindupDuration = 0.8f;
-    [Tooltip("한 번 쏜 뒤 다음에 쏘기까지의 간격(초, 발사부터 발사까지). 예고 시간이 이 안에 들어간다.")]
+    [Tooltip("가시를 한 발씩 쏘는 시각(초, 예고 시작 = 가시 준비 소리 시작부터, 오름차순). 소리(Assets/Audio/Monsters/porcupine_quill_rattle.ogg) 속에서 " +
+        "\"탁\" 하고 튀는 순간들이다 - 발 수 = 칸 수. 첫 칸까지가 예고(가시를 세우고 떠는 시간)다. 한 번(소리 한 번)에 쏜 가시는 몇 발이 맞아도 피해는 한 발만 들어간다(PorcupineVolley).")]
+    public float[] porcupineShotTimes = { 0.87f, 1.00f, 1.35f, 1.55f, 1.85f };
+    [Tooltip("한 번 쏜 뒤 다음에 쏘기까지의 간격(초, 앞 예고 시작부터 다음 예고 시작까지 = 첫 발부터 첫 발까지). 마지막 발 시각보다 짧으면 마지막 발 직후 다음 예고를 시작한다.")]
     public float porcupineVolleyInterval = 2.5f;
-    [Tooltip("한 번에 쏘는 가시 수.")]
-    [Min(1)] public int porcupineQuillCount = 3;
-    [Tooltip("가시를 펼쳐 쏘는 부채꼴 전체 각도(도). 가운데 가시가 플레이어 방향이고 나머지는 이 각도 안에 고르게 퍼진다.")]
-    public float porcupineSpreadAngle = 30f;
     [Tooltip("가시 한 발이 플레이어에게 주는 피해(%).")]
     public int porcupineQuillDamage = 20;
     [Tooltip("가시 사거리(칸).")]

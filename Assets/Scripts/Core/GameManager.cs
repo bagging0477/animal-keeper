@@ -344,14 +344,14 @@ public class GameManager : MonoBehaviour
     }
 
     /// <summary>체력이 0이 되면 그 자리에서 바로 게임 패배다(예전에는 동물 칸을 비우고 트럭 씬으로 강제 복귀했다).
-    /// 목표 미달 게임 오버(FinishCycle)와 같은 IsGameOver를 켜고, 같은 실패음과 같은 게임 오버 화면(GameOverPanel.Show →
+    /// 목표 미달 게임 오버(FinishCycle)와 같은 IsGameOver를 켜고, 쓰러짐 소리(AudioManager.PlayPlayerDeath - 목표 미달 실패음과 다르다)와 같은 게임 오버 화면(GameOverPanel.Show →
     /// 밤 배경 트럭 장면 → 기존 화면)을 띄운다. 씬은 바꾸지 않고, 인벤토리·사이클도 건드리지 않는다(다시 시작 버튼의 ResetGame이 모두 초기화한다).</summary>
     private void HandlePlayerDown()
     {
         if (IsGameOver || IsGameWon) return;
         IsGameOver = true;
         Debug.Log("체력 0: 게임 오버");
-        AudioManager.Instance?.PlayDayFail();
+        AudioManager.Instance?.PlayPlayerDeath();
         GameOverPanel panel = FindOrCreateGameOverPanel();
         if (panel != null) panel.Show();
         else Debug.LogWarning("GameManager: 게임 오버 화면(GameOverPanel)을 띄울 수 없습니다 - gameOverPanelPrefab이 비어 있습니다.");

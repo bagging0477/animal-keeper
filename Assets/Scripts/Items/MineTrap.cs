@@ -60,6 +60,7 @@ public class MineTrap : MonoBehaviour
     {
         if (!Application.isPlaying || triggered) return;
         triggered = true;
+        AudioManager.Instance?.PlayMineExplosion(); // SoundEvents에는 내지 않는다(소리반응형 몬스터가 듣는 규칙은 그대로)
 
         if (flashSprite == null)
         {

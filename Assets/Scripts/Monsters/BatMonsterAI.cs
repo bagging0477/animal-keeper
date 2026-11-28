@@ -120,6 +120,7 @@ public class BatMonsterAI : MonsterBrain
     protected override string MonsterTypeName => monsterTypeName;
     protected override Transform Visual => visual;
     protected override AudioClip ChaseClip => null;
+    protected override void PlayAttackSound() => AudioManager.Instance?.PlayBatAttack();
     protected override bool IsChaseState => false;
     protected override bool IsSearchState => false;
     protected override GameBalanceConfig Config => config;

@@ -53,6 +53,7 @@ public class AnimalDeliveryPoint : MonoBehaviour
         if (delivered > 0)
         {
             Debug.Log($"동물 {delivered}마리를 납품했습니다");
+            AudioManager.Instance?.PlayAnimalDeliver();
             if (clerk != null) clerk.PlayTake();
             // 밈: 마지막으로 넘긴 동물 종류의 한 줄 대사(ClerkLines) 하나만 말풍선으로.
             SpriteRenderer speaker = clerk != null ? clerk.GetComponent<SpriteRenderer>() : GetComponentInChildren<SpriteRenderer>();

@@ -58,8 +58,11 @@ public class ClassInfoPopup : MonoBehaviour
         }
     }
 
+    // 스탠드 범위를 벗어나 카드가 닫히는 순간 카드 닫기 소리를 낸다(켜져 있던 카드가 꺼질 때 한 번).
     private void LateUpdate()
     {
-        if (shownFrame != Time.frameCount && panelRoot != null) panelRoot.SetActive(false);
+        if (shownFrame == Time.frameCount || panelRoot == null || !panelRoot.activeSelf) return;
+        panelRoot.SetActive(false);
+        AudioManager.Instance?.PlayCardClose();
     }
 }

@@ -9,7 +9,7 @@ public enum MonsterKind { Wolf, SoundReactive, Bat, Porcupine, Rhino }
 /// - 늑대(MonsterAI): 자기 영역(wolfLeashRadius)을 돈다. 가까이(patrolMonsterDetectRange) 오면 쫓고, wolfChaseBurstDuration 쫓은 뒤 wolfWindedDuration 동안 느려진다.
 /// - 소리반응형(SoundReactiveMonsterAI): 보는 거리는 짧고(soundReactiveMonsterDetectRange), 달리는 발소리(PlayerMovement)·동물 울음(AnimalSoundFlee)을 soundReactiveMonsterHearRange에서 듣고 온다.
 /// - 박쥐(BatMonsterAI): 거리 제한 없이 날아오고, 정면 손전등 시야(IsInFocusedVision) 안에서는 굳는다. 닿으면 최대 체력 x batCatchDamageRatio.
-/// - 호저(PorcupineMonsterAI): 움직이지 않고, porcupineSightRange 안이면 가시를 세운 뒤 porcupineQuillCount발을 쏜다(사거리 porcupineQuillRange, 벽에 막힘).
+/// - 호저(PorcupineMonsterAI): 움직이지 않고, porcupineSightRange 안이면 가시를 세운 뒤 가시 준비 소리에 맞춰 porcupineShotTimes 시각마다 한 발씩 쏜다(사거리 porcupineQuillRange, 벽에 막힘).
 /// - 코뿔소(RhinoMonsterAI): rhinoChargeDuration 노려본 뒤 일직선 돌진, 벽에 박으면 rhinoWallStunDuration 기절.
 /// </summary>
 public static class MonsterBestiary
@@ -67,7 +67,7 @@ public static class MonsterBestiary
                 return new Entry
                 {
                     Kind = kind, Name = "호저",
-                    Traits = new[] { $"제자리에서 가시 {(c != null ? c.porcupineQuillCount : 3)}발을 쏴요.", $"가시는 {Num(c != null ? c.porcupineQuillRange : 8f)}칸까지 날아와요." },
+                    Traits = new[] { $"제자리에서 가시 {(c != null && c.porcupineShotTimes != null && c.porcupineShotTimes.Length > 0 ? c.porcupineShotTimes.Length : 5)}발을 쏴요.", $"가시는 {Num(c != null ? c.porcupineQuillRange : 8f)}칸까지 날아와요." },
                     Tip = "가시를 세우면 벽 뒤로 숨거나 옆으로 비켜요.",
                 };
             case MonsterKind.Rhino:

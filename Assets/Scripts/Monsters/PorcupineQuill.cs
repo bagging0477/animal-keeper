@@ -1,8 +1,8 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-/// <summary>호저가 한 번에 쏜 가시 묶음. 묶음 중 한 발이 플레이어를 맞히면 Hit이 켜지고, 같은 묶음의 나머지 가시는 플레이어에 닿아도 피해 없이 사라진다
-/// (가까이서 3발이 동시에 맞아도 한 번 쏠 때 피해는 한 발).</summary>
+/// <summary>호저가 한 번(가시 준비 소리 한 번)에 쏜 가시 묶음. 묶음 중 한 발이 플레이어를 맞히면 Hit이 켜지고, 같은 묶음의 나머지 가시는 플레이어에 닿아도 피해 없이 사라진다
+/// (소리에 맞춰 여러 발이 차례로 맞아도 한 번 쏠 때 피해는 한 발).</summary>
 public class PorcupineVolley
 {
     public bool Hit;

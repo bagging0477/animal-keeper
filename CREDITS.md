@@ -25,15 +25,31 @@
 
 ## 소리
 
-- **Impact Sounds** by Kenney — 다트 명중(impactSoft_medium_000), 몬스터 쓰러짐(impactSoft_heavy_000), 코뿔소 벽 충돌(impactWood_heavy_000). CC0.
+- **Impact Sounds** by Kenney — 다트 명중(impactSoft_medium_000), 몬스터 쓰러짐(impactSoft_heavy_000), 코뿔소 벽 충돌(impactWood_heavy_000), 마을 시간대 바뀜 종소리(impactBell_heavy_000), 발소리(footstep_grass·concrete·wood·carpet 000·003). CC0.
   - https://kenney.nl/assets/impact-sounds
-- **RPG Audio** by Kenney — 포획망 명중(dropLeather), 기본 줍기 소리(handleSmallLeather), 박쥐 경고음(cloth4). CC0.
+- **RPG Audio** by Kenney — 포획망 명중(dropLeather), 기본 줍기 소리(handleSmallLeather), 박쥐 경고음(cloth4), 소리반응형 공격(knifeSlice), 카드 닫기(bookClose), 도감 열기·넘기기(bookFlip2, 크기 +17.3dB 보정). CC0.
   - https://kenney.nl/assets/rpg-audio
-- **Sci-fi Sounds** by Kenney — 폭탄 폭발(lowFrequency_explosion_001). CC0.
+- **Sci-fi Sounds** by Kenney — 폭탄 폭발(lowFrequency_explosion_001), 지뢰 폭발(explosionCrunch_000). CC0.
   - https://kenney.nl/assets/sci-fi-sounds
-  - 라이선스(세 팩 공통): https://creativecommons.org/publicdomain/zero/1.0/
+- **Interface Sounds** by Kenney — 동물 맡기기(confirmation_001), 가방 가득 참(error_004), 타이틀 버튼(select_001). CC0.
+  - https://kenney.nl/assets/interface-sounds
+- **Music Jingles** by Kenney — 체력 0 쓰러짐(jingles_PIZZI01). CC0.
+  - https://kenney.nl/assets/music-jingles
+  - 라이선스(Kenney 다섯 팩 공통): https://creativecommons.org/publicdomain/zero/1.0/
 - **Mouse Rodent Squeak Whistle** by SecureSubset — 레서판다 울음(animal_redpanda_squeak, 크기 +6.7dB 보정). CC0.
   - https://freesound.org/people/SecureSubset/sounds/800274/
+  - 라이선스: https://creativecommons.org/publicdomain/zero/1.0/
+- **horse snort.wav** by bruno.auzet — 코뿔소 돌진 준비(rhino_charge_snort, 7.6~8.4초 구간). CC0.
+  - https://freesound.org/people/bruno.auzet/sounds/538697/
+  - 라이선스: https://creativecommons.org/publicdomain/zero/1.0/
+- **Rodents - African Crested Porcupine; Rattling Quills, Close Perspective** by TheKingOfGeeks360 — 호저 가시 준비(porcupine_quill_rattle). CC0.
+  - https://freesound.org/people/TheKingOfGeeks360/sounds/867551/
+  - 라이선스: https://creativecommons.org/publicdomain/zero/1.0/
+- **Growling Dog 2.wav** by SpaceJoe — 늑대 공격(wolf_attack_growl, 0.35~1.45초 구간). CC0.
+  - https://freesound.org/people/SpaceJoe/sounds/483190/
+  - 라이선스: https://creativecommons.org/publicdomain/zero/1.0/
+- **Video Game Squeak** by Breviceps — 박쥐 공격(bat_attack_squeak, 한 채널만 모노로). CC0.
+  - https://freesound.org/people/Breviceps/sounds/468442/
   - 라이선스: https://creativecommons.org/publicdomain/zero/1.0/
 - 효과음·배경음 16개 — 출처 확인 필요
   - 마을 배경음, 트럭 배경음, 추격 경고음, 마취총, 피격, 포획망, 하루 성공·실패

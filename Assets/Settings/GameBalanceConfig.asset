@@ -44,6 +44,7 @@ MonoBehaviour:
   animalSoundIntensity: 1
   sprintSoundIntensity: 0.3
   sprintSoundInterval: 0.5
+  footstepStrideLength: 1.6
   soundInvestigateApproachFraction: 0.35
   animalPickupSoundIntensity: 0.6
   animalFleeSoundIntensity: 0.6
@@ -191,10 +192,13 @@ MonoBehaviour:
   porcupineSpawnChance: 0.2
   porcupineSpawnInLinearMode: 0
   porcupineSightRange: 8
-  porcupineWindupDuration: 0.8
+  porcupineShotTimes:
+  - 0.87
+  - 1
+  - 1.35
+  - 1.55
+  - 1.85
   porcupineVolleyInterval: 2.5
-  porcupineQuillCount: 3
-  porcupineSpreadAngle: 30
   porcupineQuillDamage: 20
   porcupineQuillRange: 8
   porcupineQuillSpeed: 9

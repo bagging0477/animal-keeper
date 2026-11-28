@@ -587,6 +587,7 @@ public class BestiaryUI : MonoBehaviour
         Time.timeScale = 0f;
         root.SetActive(true);
         Refresh();
+        AudioManager.Instance?.PlayBestiaryPage(); // 도감 열기 = 넘기기와 같은 소리
     }
 
     public void Close()
@@ -603,8 +604,11 @@ public class BestiaryUI : MonoBehaviour
 
     public void Select(int index)
     {
+        int before = selected;
         selected = Mathf.Clamp(index, 0, items.Count - 1);
-        if (open) Refresh();
+        if (!open) return;
+        Refresh();
+        if (selected != before) AudioManager.Instance?.PlayBestiaryPage(); // 다른 칸으로 넘길 때만
     }
 
     private void ClickAt(Vector2 screen)

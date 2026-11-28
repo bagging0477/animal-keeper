@@ -20,5 +20,6 @@ public static class InventoryFullNotice
 
         shown = true;
         SubtitleManager.Show(Message, Duration);
+        AudioManager.Instance?.PlayInventoryFull();
     }
 }

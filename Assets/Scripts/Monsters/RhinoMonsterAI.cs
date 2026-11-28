@@ -295,6 +295,7 @@ public class RhinoMonsterAI : MonsterBrain, ICorpseWeight, ISpawnFootprint
         StopAgent();
         FacePlayer();
         frameAnimator?.PlayAndHold(chargeFrames, chargeFrameRate);
+        AudioManager.Instance?.PlayRhinoCharge(); // 돌진 준비(콧김). SoundEvents에는 내지 않는다.
     }
 
     private void UpdateCharge()

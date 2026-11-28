@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Audio;
 using UnityEngine.SceneManagement;
+using UnityEngine.Tilemaps;
 
 /// <summary>
 /// 게임 전역 효과음/배경음을 재생하는 싱글턴. 클립 필드를 비워두면 임시 비프음을
@@ -41,6 +42,31 @@ public class AudioManager : MonoBehaviour
     [SerializeField] private AudioClip monsterDownClip;
     [SerializeField] private AudioClip rhinoWallClip;
 
+    [Header("순간 효과음 (Logs/SoundCheck에서 고른 소리. 비워두면 소리 없이 넘어간다. SoundEvents.Emit에는 연결하지 않는다)")]
+    [SerializeField] private AudioClip rhinoChargeClip;
+    [Tooltip("호저 가시 준비(가시 떠는 소리). 호저가 자기 AudioSource로 앞 무음을 자르지 않고 재생하고, 소리 속 시각(GameBalanceConfig.porcupineShotTimes)마다 가시를 한 발씩 쏜다.")]
+    [SerializeField] private AudioClip porcupineRattleClip;
+    [SerializeField] private AudioClip mineExplosionClip;
+    [SerializeField] private AudioClip wolfAttackClip;
+    [SerializeField] private AudioClip soundReactiveAttackClip;
+    [SerializeField] private AudioClip batAttackClip;
+    [Tooltip("아래부터는 UI 그룹으로 나간다: 동물 맡기기, 체력 0, 가방 가득 참, 타이틀 버튼, 카드 닫기, 도감 열기·넘기기, 마을 시간대 바뀜.")]
+    [SerializeField] private AudioClip animalDeliverClip;
+    [SerializeField] private AudioClip playerDeathClip;
+    [SerializeField] private AudioClip inventoryFullClip;
+    [SerializeField] private AudioClip titleButtonClip;
+    [SerializeField] private AudioClip cardCloseClip;
+    [SerializeField] private AudioClip bestiaryPageClip;
+    [SerializeField] private AudioClip villagePhaseClip;
+
+    [Header("발소리 (바닥 타일마다 다른 소리. 목록에 없는 바닥은 기본 = 풀)")]
+    [SerializeField] private AudioClip walkFootstepClip;
+    [SerializeField] private AudioClip runFootstepClip;
+    [SerializeField, Range(0f, 1f)] private float walkFootstepVolume = 0.89f;
+    [SerializeField, Range(0f, 1f)] private float runFootstepVolume = 0.91f;
+    [Tooltip("플레이어 발밑 칸의 타일이 tiles에 있으면 그 바닥의 소리를 쓴다. 여러 타일맵이 겹치면 가장 위에 그려지는 타일맵의 타일을 본다.")]
+    [SerializeField] private FootstepSurface[] footstepSurfaces;
+
     [Header("배경음 (비워두면 임시 루프 자동 생성)")]
     [SerializeField] private AudioClip truckMusicClip;
     [SerializeField] private AudioClip villageMusicClip;
@@ -59,6 +85,20 @@ public class AudioManager : MonoBehaviour
     [SerializeField, Range(0f, 1f)] private float bombExplosionVolume = 0.38f;
     [SerializeField, Range(0f, 1f)] private float monsterDownVolume = 0.30f;
     [SerializeField, Range(0f, 1f)] private float rhinoWallVolume = 0.48f;
+    [Tooltip("순간 효과음 볼륨. 각 파일의 50ms 최대 RMS(채널 평균)가 약 -19dBFS가 되도록 계산한 값이다(1이면 파일 자체를 키워 맞췄다).")]
+    [SerializeField, Range(0f, 1f)] private float rhinoChargeVolume = 0.83f;
+    [SerializeField, Range(0f, 1f)] private float porcupineRattleVolume = 0.40f;
+    [SerializeField, Range(0f, 1f)] private float mineExplosionVolume = 0.33f;
+    [SerializeField, Range(0f, 1f)] private float wolfAttackVolume = 0.36f;
+    [SerializeField, Range(0f, 1f)] private float soundReactiveAttackVolume = 0.54f;
+    [SerializeField, Range(0f, 1f)] private float batAttackVolume = 0.41f;
+    [SerializeField, Range(0f, 1f)] private float animalDeliverVolume = 0.23f;
+    [SerializeField, Range(0f, 1f)] private float playerDeathVolume = 0.45f;
+    [SerializeField, Range(0f, 1f)] private float inventoryFullVolume = 0.61f;
+    [SerializeField, Range(0f, 1f)] private float titleButtonVolume = 0.82f;
+    [SerializeField, Range(0f, 1f)] private float cardCloseVolume = 0.47f;
+    [SerializeField, Range(0f, 1f)] private float bestiaryPageVolume = 1f;
+    [SerializeField, Range(0f, 1f)] private float villagePhaseVolume = 0.60f;
     [Tooltip("cozy ambient는 RMS 측정치로는 마을 배경음과 비슷하지만 실제로 들으면 훨씬 크게 들린다. 귀로 맞췄던 원래 비율(마을 배경음의 0.4배)을 유지한다.")]
     [SerializeField, Range(0f, 1f)] private float truckMusicVolume = 0.33f;
     [SerializeField, Range(0f, 1f)] private float villageMusicVolume = 0.83f;
@@ -124,6 +164,18 @@ public class AudioManager : MonoBehaviour
     private readonly List<Object> chaseVoiceKeys = new List<Object>();
     private readonly Stack<AudioSource> idleChaseSources = new Stack<AudioSource>();
 
+    /// <summary>바닥 한 종류의 발소리. tiles 중 하나가 플레이어 발밑에 있으면 이 소리를 쓴다.</summary>
+    [System.Serializable]
+    public class FootstepSurface
+    {
+        public string label;
+        public TileBase[] tiles;
+        public AudioClip walkClip;
+        [Range(0f, 1f)] public float walkVolume = 1f;
+        public AudioClip runClip;
+        [Range(0f, 1f)] public float runVolume = 1f;
+    }
+
     private void Awake()
     {
         if (Instance != null && Instance != this)
@@ -144,7 +196,10 @@ public class AudioManager : MonoBehaviour
 
         // 처음 재생하는 순간에 자르느라 한 박자 늦지 않게, 이미 아는 클립은 미리 잘라둔다.
         foreach (AudioClip clip in new[] { pickupClip, hitClip, netSwingClip, tranquilizerShotClip, monsterChaseClip, daySuccessClip, dayFailClip,
-                                            dartHitClip, netHitClip, bombExplosionClip, monsterDownClip, rhinoWallClip })
+                                            dartHitClip, netHitClip, bombExplosionClip, monsterDownClip, rhinoWallClip,
+                                            rhinoChargeClip, mineExplosionClip, wolfAttackClip, soundReactiveAttackClip, batAttackClip,
+                                            animalDeliverClip, playerDeathClip, inventoryFullClip, titleButtonClip, cardCloseClip, bestiaryPageClip, villagePhaseClip,
+                                            walkFootstepClip, runFootstepClip })
         {
             if (clip == null) continue;
             GetTrimmedClip(clip);
@@ -254,6 +309,86 @@ public class AudioManager : MonoBehaviour
     public void PlayBombExplosion() => PlaySfx(bombExplosionClip, bombExplosionVolume);
     public void PlayMonsterDown() => PlaySfx(monsterDownClip, monsterDownVolume);
     public void PlayRhinoWall() => PlaySfx(rhinoWallClip, rhinoWallVolume);
+
+    // 순간 효과음. 모두 SFX·UI 그룹을 거쳐 설정 창의 효과음 크기를 따른다. SoundEvents.Emit에는 연결하지 않는다 - 소리반응형 몬스터는 이 소리를 듣지 않는다.
+    public void PlayRhinoCharge() => PlaySfx(rhinoChargeClip, rhinoChargeVolume);
+    public void PlayMineExplosion() => PlaySfx(mineExplosionClip, mineExplosionVolume);
+    public void PlayWolfAttack() => PlaySfx(wolfAttackClip, wolfAttackVolume);
+    public void PlaySoundReactiveAttack() => PlaySfx(soundReactiveAttackClip, soundReactiveAttackVolume);
+    public void PlayBatAttack() => PlaySfx(batAttackClip, batAttackVolume);
+    public void PlayAnimalDeliver() => PlayUi(animalDeliverClip, animalDeliverVolume);
+    /// <summary>체력 0으로 쓰러질 때(GameManager.HandlePlayerDown). 목표 미달·트럭 포기 게임 오버는 그대로 PlayDayFail.</summary>
+    public void PlayPlayerDeath() => PlayUi(playerDeathClip, playerDeathVolume);
+    public void PlayInventoryFull() => PlayUi(inventoryFullClip, inventoryFullVolume);
+    public void PlayTitleButton() => PlayUi(titleButtonClip, titleButtonVolume);
+    public void PlayCardClose() => PlayUi(cardCloseClip, cardCloseVolume);
+    public void PlayBestiaryPage() => PlayUi(bestiaryPageClip, bestiaryPageVolume);
+    public void PlayVillagePhase() => PlayUi(villagePhaseClip, villagePhaseVolume);
+
+    /// <summary>호저 가시 준비 소리를 그 호저의 AudioSource로 재생한다(SFX 그룹, 2D - 다른 효과음과 같다). 예고를 접을 때 호저가 Stop으로
+    /// 끊을 수 있게 공용 소스(PlayOneShot) 대신 호저 자기 소스를 쓰고, 가시 쏘는 시각이 파일 속 시각과 맞도록 앞 무음을 자르지 않는다.</summary>
+    public bool PlayPorcupineRattle(AudioSource source)
+    {
+        if (source == null || porcupineRattleClip == null) return false;
+        source.playOnAwake = false;
+        source.loop = false;
+        source.spatialBlend = 0f;
+        source.outputAudioMixerGroup = sfxGroup;
+        source.clip = porcupineRattleClip;
+        source.volume = porcupineRattleVolume;
+        source.Play();
+        return true;
+    }
+
+    /// <summary>플레이어 발소리 한 번. 발밑 타일로 바닥을 고르고(FootstepSurfaceAt), 그 바닥의 걷기·달리기 소리를 낸다. 모르는 바닥이면 기본(풀) 소리.</summary>
+    public void PlayFootstep(Vector2 feet, bool running)
+    {
+        FootstepSurface surface = FootstepSurfaceAt(feet);
+        AudioClip clip = running ? runFootstepClip : walkFootstepClip;
+        float volume = running ? runFootstepVolume : walkFootstepVolume;
+        AudioClip surfaceClip = surface == null ? null : running ? surface.runClip : surface.walkClip;
+        if (surfaceClip != null)
+        {
+            clip = surfaceClip;
+            volume = running ? surface.runVolume : surface.walkVolume;
+        }
+        PlaySfx(clip, volume);
+    }
+
+    /// <summary>그 자리의 바닥 종류. 그 칸에 footstepSurfaces의 타일이 깔린 타일맵 가운데 가장 위에 그려지는(정렬 레이어 → 정렬 순서) 것의 바닥을 고른다.
+    /// 아는 타일이 없으면 null(= 기본 풀 소리). 마을 방·길 타일맵은 Day마다 새로 만들어지므로 그때그때 찾는다.</summary>
+    public FootstepSurface FootstepSurfaceAt(Vector2 position)
+    {
+        if (footstepSurfaces == null || footstepSurfaces.Length == 0) return null;
+        FootstepSurface best = null;
+        int bestLayer = int.MinValue, bestOrder = int.MinValue;
+        foreach (Tilemap tilemap in FindObjectsByType<Tilemap>(FindObjectsSortMode.None))
+        {
+            if (!tilemap.isActiveAndEnabled) continue;
+            TileBase tile = tilemap.GetTile(tilemap.WorldToCell(position));
+            FootstepSurface surface = tile != null ? SurfaceOf(tile) : null;
+            if (surface == null) continue;
+            TilemapRenderer tilemapRenderer = tilemap.GetComponent<TilemapRenderer>();
+            int layer = tilemapRenderer != null ? SortingLayer.GetLayerValueFromID(tilemapRenderer.sortingLayerID) : 0;
+            int order = tilemapRenderer != null ? tilemapRenderer.sortingOrder : 0;
+            if (best != null && (layer < bestLayer || (layer == bestLayer && order <= bestOrder))) continue;
+            best = surface;
+            bestLayer = layer;
+            bestOrder = order;
+        }
+        return best;
+    }
+
+    private FootstepSurface SurfaceOf(TileBase tile)
+    {
+        foreach (FootstepSurface surface in footstepSurfaces)
+        {
+            if (surface?.tiles == null) continue;
+            foreach (TileBase t in surface.tiles)
+                if (t == tile) return surface;
+        }
+        return null;
+    }
 
     /// <summary>동물별 개별 픽업음처럼, 미리 정의된 슬롯이 없는 임의의 클립을 재생할 때 사용.</summary>
     public void PlaySfx(AudioClip clip, float volume = 1f)

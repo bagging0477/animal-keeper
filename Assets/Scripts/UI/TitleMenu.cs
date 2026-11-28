@@ -25,35 +25,44 @@ public class TitleMenu : MonoBehaviour
         if (creditsPanel != null) creditsPanel.gameObject.SetActive(false);
     }
 
+    // 타이틀 버튼(시작·설정·크레딧·종료와 창 닫기) 클릭 소리. UI 그룹 = 효과음 크기를 따른다. AudioManager는 씬을 넘어가도 남아 있어 시작 버튼 소리도 끊기지 않는다.
+    private static void PlayClick() => AudioManager.Instance?.PlayTitleButton();
+
     public void OnCredits()
     {
+        PlayClick();
         if (creditsPanel != null) creditsPanel.Open();
     }
 
     public void OnCloseCredits()
     {
+        PlayClick();
         if (creditsPanel != null) creditsPanel.Close();
     }
 
     public void OnPlay()
     {
         if (!SceneTransitionGuard.TryBeginTransition()) return;
+        PlayClick();
         if (GameManager.Instance != null) GameManager.Instance.ResetGame();
         SceneManager.LoadScene(classSelectSceneName);
     }
 
     public void OnSetting()
     {
+        PlayClick();
         if (settingsPanel != null) settingsPanel.SetActive(true);
     }
 
     public void OnCloseSetting()
     {
+        PlayClick();
         if (settingsPanel != null) settingsPanel.SetActive(false);
     }
 
     public void OnExit()
     {
+        PlayClick();
 #if UNITY_EDITOR
         UnityEditor.EditorApplication.isPlaying = false;
 #else

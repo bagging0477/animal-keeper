@@ -20,6 +20,9 @@ public class VillagePhaseNotice : MonoBehaviour
         GameManager gm = GameManager.Instance;
         GameBalanceConfig config = gm != null ? gm.Config : null;
         if (config == null) return;
-        SubtitleManager.Show(config.GetVillagePhaseNotice(phase), NoticeDuration);
+        string notice = config.GetVillagePhaseNotice(phase);
+        SubtitleManager.Show(notice, NoticeDuration);
+        // 해질녘 → 밤 신호(종소리). 자막이 뜨는 구간 바뀜에만 낸다. SoundEvents에는 내지 않는다.
+        if (!string.IsNullOrEmpty(notice)) AudioManager.Instance?.PlayVillagePhase();
     }
 }

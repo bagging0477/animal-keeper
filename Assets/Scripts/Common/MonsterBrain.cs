@@ -187,9 +187,14 @@ public abstract class MonsterBrain : MonoBehaviour
         return new Vector3(stop.x, 0f, stop.y);
     }
 
+    /// <summary>접촉 공격(HandleCatch) 순간의 공격 소리. 늑대·소리반응형·박쥐가 자기 소리로 바꾼다. 피격음(GameManager.TakeDamage)과 함께 난다.
+    /// SoundEvents에는 내지 않는다.</summary>
+    protected virtual void PlayAttackSound() { }
+
     private void HandleCatch()
     {
         frameAnimator?.PlayRandomAttack();
+        PlayAttackSound();
         int damage = CatchDamage;
         GameManager.Instance?.TakeDamage(damage, MonsterTypeName);
     }

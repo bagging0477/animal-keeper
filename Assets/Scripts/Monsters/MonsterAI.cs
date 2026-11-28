@@ -54,6 +54,7 @@ public class MonsterAI : MonsterBrain
     protected override string MonsterTypeName => monsterTypeName;
     protected override Transform Visual => visual;
     protected override AudioClip ChaseClip => chaseClip;
+    protected override void PlayAttackSound() => AudioManager.Instance?.PlayWolfAttack();
     protected override bool IsChaseState => state == State.Chase;
     protected override bool IsSearchState => state == State.Search;
     protected override GameBalanceConfig Config => config;

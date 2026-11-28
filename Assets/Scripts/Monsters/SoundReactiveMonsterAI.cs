@@ -57,6 +57,7 @@ public class SoundReactiveMonsterAI : MonsterBrain
     protected override string MonsterTypeName => monsterTypeName;
     protected override Transform Visual => visual;
     protected override AudioClip ChaseClip => chaseClip;
+    protected override void PlayAttackSound() => AudioManager.Instance?.PlaySoundReactiveAttack();
     protected override bool IsChaseState => state == State.Chase;
     protected override bool IsSearchState => state == State.Search;
     protected override GameBalanceConfig Config => config;
