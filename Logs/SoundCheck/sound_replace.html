@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Animal Keeper 출처 미확인 소리 교체 후보</title>
+<style>
+:root { --bg:#f6f4ef; --card:#fff; --ink:#22211f; --muted:#77736b; --line:#e3dfd6; --acc:#c2552d; --low:#2f6fb0; }
+@media (prefers-color-scheme: dark) { :root { --bg:#1b1a18; --card:#25241f; --ink:#ece8df; --muted:#9a958a; --line:#38362f; --acc:#e7794f; --low:#6aa5e0; } }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--ink); font:15px/1.5 "Malgun Gothic","Noto Sans KR",system-ui,sans-serif; }
+main { max-width:960px; margin:0 auto; padding:28px 20px 80px; }
+h1 { font-size:24px; margin:0 0 6px; }
+.lead { color:var(--muted); margin:0 0 12px; max-width:72ch; }
+.lead b { color:var(--ink); }
+nav { display:flex; gap:8px; flex-wrap:wrap; margin:0 0 8px; }
+nav a { font-size:13px; color:var(--ink); border:1px solid var(--line); border-radius:999px; padding:2px 10px; text-decoration:none; background:var(--card); }
+h3.group { font-size:13px; letter-spacing:.08em; color:var(--muted); margin:28px 0 8px; border-bottom:1px solid var(--line); padding-bottom:4px; scroll-margin-top:12px; }
+.moment { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:12px 14px 6px; margin:0 0 12px; }
+.moment h2 { font-size:17px; margin:0; font-family:Consolas,monospace; }
+.where { margin:2px 0 6px; font-size:13px; color:var(--muted); }
+ol { list-style:none; margin:0; padding:0; }
+.cand { display:grid; grid-template-columns:3em auto 1fr auto auto; gap:10px; align-items:center; padding:8px 0; border-top:1px solid var(--line); }
+.cand:first-child .num { color:var(--muted); }
+.num { font-weight:700; font-variant-numeric:tabular-nums; }
+.play { width:38px; height:38px; border-radius:50%; border:1.5px solid var(--acc); background:transparent; color:var(--acc); font-size:14px; cursor:pointer; }
+.play.on { background:var(--acc); color:var(--card); }
+.play:focus-visible { outline:2px solid var(--acc); outline-offset:2px; }
+.desc { font-size:14px; }
+.src { font-size:12px; color:var(--muted); }
+.src a { color:inherit; }
+.muted { color:var(--muted); }
+.dur, .lv { font-size:12px; color:var(--muted); font-variant-numeric:tabular-nums; white-space:nowrap; text-align:right; }
+.lv-low { color:var(--low); font-weight:600; }
+.lv-hi { color:var(--acc); font-weight:600; }
+@media (max-width:640px) { .cand { grid-template-columns:3em auto 1fr; } .dur,.lv { grid-column:3; text-align:left; } }
+</style></head><body><main>
+<h1>출처 미확인 소리 교체 후보</h1>
+<p class="lead">지금 게임에서 쓰는 출처 미확인 파일 <b>15개</b>(조사 표의 22개 순간)마다 <b>지금 소리</b>와 CC0 후보 <b>1~3번</b>을 나란히 놓았습니다. ▶를 누르면 재생하고, 다시 누르면 멈춥니다. 게임 연결은 바꾸지 않았습니다.<br>
+후보는 듣고 비교하기 쉽게 <b>지금 소리와 크기를 맞췄습니다</b>(효과음은 가장 큰 50ms RMS, 배경음은 평균 RMS 기준, 피크는 −1dB까지만). 그래서 피크에 걸린 후보는 조금 작을 수 있습니다. 숫자가 <span style="color:var(--low);font-weight:600">파란색</span>이면 지금보다 6dB 이상 작은 것입니다. 배경음 후보는 앞 90초까지만 잘랐습니다.<br>
+설명은 제목·파형으로 적은 것이라 직접 들어 보진 못했습니다. 모든 후보는 CC0 1.0이며 각 출처 페이지에서 라이선스를 확인했습니다. 레서판다 울음(animal_redpanda_barking)은 이미 교체돼 연결이 없어서 뺐고, 대신 출처 미확인인 거북 줍기를 넣었습니다.</p>
+<nav><a href="#g-플레이어">플레이어</a><a href="#g-무기">무기</a><a href="#g-몬스터">몬스터</a><a href="#g-동물">동물</a><a href="#g-UI">UI</a><a href="#g-배경음">배경음</a></nav>
+<h3 class="group" id="g-플레이어">플레이어</h3><section class="moment"><h2>damage grunt.mp3</h2><p class="where">플레이어가 맞을 때(모든 몬스터 공격·가시·돌진 공통) · GameManager.cs:335</p><ol><li class="cand">
+  <span class="num">지금</span>
+  <button class="play" data-src="../../Assets/Audio/damage%20grunt.mp3" aria-label="지금 재생">▶</button>
+  <div class="body"><div class="desc">지금 게임에 연결된 소리</div><div class="src">Assets/Audio/damage grunt.mp3 · 출처 미확인</div></div>
+  <span class="dur">0.39초</span><span class="lv " title="50ms RMS 최댓값">-19dB</span>
+</li><li class="cand">
+  <span class="num">1번</span>
+  <button class="play" data-src="Replace/damage%20grunt/1%EB%B2%88.ogg" aria-label="1번 재생">▶</button>
+  <div class="body"><div class="desc">둔탁한 몸 맞는 소리, 목소리 없음</div><div class="src"><a href="https://kenney.nl/assets/impact-sounds" target="_blank" rel="noopener">impactPunch_medium_000.ogg (Impact Sounds)</a> · Kenney · <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0</a><br><span class="muted">Kenney — 프로젝트에 이미 있는 팩 · 크기 -12.5dB 맞춤</span></div></div>
+  <span class="dur">0.45초</span><span class="lv " title="50ms RMS 최댓값">-19dB</span>
+</li><li class="cand">
+  <span class="num">2번</span>
+  <button class="play" data-src="Replace/damage%20grunt/2%EB%B2%88.ogg" aria-label="2번 재생">▶</button>
+  <div class="body"><div class="desc">짧은 남자 &#x27;읏&#x27; 신음, 게임용으로 다듬어진 소리</div><div class="src"><a href="https://freesound.org/people/mrickey13/sounds/515624/" target="_blank" rel="noopener">PlayerHurt2</a> · mrickey13 · <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0</a><br><span class="muted">Freesound (HQ 미리듣기) · 크기 -3.1dB 맞춤</span></div></div>
+  <span class="dur">0.48초</span><span class="lv " title="50ms RMS 최댓값">-19dB</span>
+</li><li class="cand">
+  <span class="num">3번</span>
+  <button class="play" data-src="Replace/damage%20grunt/3%EB%B2%88.ogg" aria-label="3번 재생">▶</button>
+  <div class="body"><div class="desc">어른 남자 짧은 아픈 신음(녹음)</div><div class="src"><a href="https://freesound.org/people/MrFossy/sounds/547209/" target="_blank" rel="noopener">Voice_AdultMale_PainGrunts_09.wav</a> · MrFossy · <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0</a><br><span class="muted">Freesound (HQ 미리듣기) · 크기 -8.8dB 맞춤</span></div></div>
+  <span class="dur">0.32초</span><span class="lv " title="50ms RMS 최댓값">-19dB</span>
+</li></ol></section><h3 class="group" id="g-무기">무기</h3><section class="moment"><h2>whoosh swing.mp3</h2><p class="where">포획망 휘두를 때 · PlayerWeaponController.cs:60</p><ol><li class="cand">
+  <span class="num">지금</span>
+  <button class="play" data-src="../../Assets/Audio/whoosh%20swing.mp3" aria-label="지금 재생">▶</button>
+  <div class="body"><div class="desc">지금 게임에 연결된 소리</div><div class="src">Assets/Audio/whoosh swing.mp3 · 출처 미확인</div></div>
+  <span class="dur">1.22초</span><span class="lv " title="50ms RMS 최댓값">-10dB</span>
+</li><li class="cand">
+  <span class="num">1번</span>
+  <button class="play" data-src="Replace/whoosh%20swing/1%EB%B2%88.ogg" aria-label="1번 재생">▶</button>
+  <div class="body"><div class="desc">짧고 가벼운 바람 가르는 소리</div><div class="src"><a href="https://freesound.org/people/qubodup/sounds/60013/" target="_blank" rel="noopener">Whoosh</a> · qubodup · <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0</a><br><span class="muted">Freesound (HQ 미리듣기) · 크기 +0.1dB 맞춤</span></div></div>
+  <span class="dur">0.42초</span><span class="lv " title="50ms RMS 최댓값">-10dB</span>
+</li><li class="cand">
+  <span class="num">2번</span>
+  <button class="play" data-src="Replace/whoosh%20swing/2%EB%B2%88.ogg" aria-label="2번 재생">▶</button>
+  <div class="body"><div class="desc">막대를 휘두른 &#x27;휙&#x27; 소리(녹음)</div><div class="src"><a href="https://freesound.org/people/Dalesome/sounds/352719/" target="_blank" rel="noopener">Woosh (stick swung in the air)</a> · Dalesome · <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0</a><br><span class="muted">Freesound (HQ 미리듣기) · 크기 +0.5dB 맞춤</span></div></div>
+  <span class="dur">0.56초</span><span class="lv " title="50ms RMS 최댓값">-10dB</span>
+</li><li class="cand">
+  <span class="num">3번</span>
+  <button class="play" data-src="Replace/whoosh%20swing/3%EB%B2%88.ogg" aria-label="3번 재생">▶</button>
+  <div class="body"><div class="desc">아주 짧은 휘두름 소리</div><div class="src"><a href="https://freesound.org/people/Jofae/sounds/389590/" target="_blank" rel="noopener">Swing Woosh</a> · Jofae · <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0</a><br><span class="muted">Freesound (HQ 미리듣기) · 크기 +11.5dB 맞춤</span></div></div>
+  <span class="dur">0.31초</span><span class="lv " title="50ms RMS 최댓값">-13dB</span>
+</li></ol></section><section class="moment"><h2>air gun shot.mp3</h2><p class="where">마취총 쏠 때 · PlayerWeaponController.cs:125</p><ol><li class="cand">
+  <span class="num">지금</span>
+  <button class="play" data-src="../../Assets/Audio/air%20gun%20shot.mp3" aria-label="지금 재생">▶</button>
+  <div class="body"><div class="desc">지금 게임에 연결된 소리</div><div class="src">Assets/Audio/air gun shot.mp3 · 출처 미확인</div></div>
+  <span class="dur">1.10초</span><span class="lv " title="50ms RMS 최댓값">-15dB</span>
+</li><li class="cand">
+  <span class="num">1번</span>
+  <button class="play" data-src="Replace/air%20gun%20shot/1%EB%B2%88.ogg" aria-label="1번 재생">▶</button>
+  <div class="body"><div class="desc">입으로 부는 바람총 &#x27;퓻&#x27;, 아주 짧음</div><div class="src"><a href="https://freesound.org/people/pfranzen/sounds/187707/" target="_blank" rel="noopener">Blowgun</a> · pfranzen · <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0</a><br><span class="muted">Freesound (HQ 미리듣기) · 크기 +16.6dB 맞춤</span></div></div>
+  <span class="dur">0.18초</span><span class="lv " title="50ms RMS 최댓값">-15dB</span>
+</li><li class="cand">
+  <span class="num">2번</span>
+  <button class="play" data-src="Replace/air%20gun%20shot/2%EB%B2%88.ogg" aria-label="2번 재생">▶</button>
+  <div class="body"><div class="desc">공기 못총 한 발 — 공기 빠지는 &#x27;칙&#x27;</div><div class="src"><a href="https://freesound.org/people/reg7783/sounds/131304/" target="_blank" rel="noopener">air_nailer_single_shot_1.wav</a> · reg7783 · <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0</a><br><span class="muted">Freesound (HQ 미리듣기) · 크기 -8.5dB 맞춤</span></div></div>
+  <span class="dur">1.03초</span><span class="lv " title="50ms RMS 최댓값">-15dB</span>
+</li><li class="cand">
+  <span class="num">3번</span>
+  <button class="play" data-src="Replace/air%20gun%20shot/3%EB%B2%88.ogg" aria-label="3번 재생">▶</button>
+  <div class="body"><div class="desc">공기총(Daisy 880) 실제 발사음 앞부분</div><div class="src"><a href="https://freesound.org/people/FOSSarts/sounds/750570/" target="_blank" rel="noopener">Daisy Powerline 880 fired 5</a> · FOSSarts · <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0</a><br><span class="muted">Freesound (HQ 미리듣기) · 원본 3.1초 중 0.10~0.90초 · 크기 -13.4dB 맞춤</span></div></div>
+  <span class="dur">0.80초</span><span class="lv " title="50ms RMS 최댓값">-15dB</span>
+</li></ol></section><h3 class="group" id="g-몬스터">몬스터</h3><section class="moment"><h2>alert stinger.mp3</h2><p class="where">늑대·소리반응형이 쫓기 시작할 때(추격 경고음, 반복 안 함) · MonsterBrain.cs:64 → AudioManager.SetChasing</p><ol><li class="cand">
+  <span class="num">지금</span>
+  <button class="play" data-src="../../Assets/Audio/alert%20stinger.mp3" aria-label="지금 재생">▶</button>
+  <div class="body"><div class="desc">지금 게임에 연결된 소리</div><div class="src">Assets/Audio/alert stinger.mp3 · 출처 미확인</div></div>
+  <span class="dur">6.01초</span><span class="lv " title="50ms RMS 최댓값">-14dB</span>
+</li><li class="cand">
+  <span class="num">1번</span>
+  <button class="play" data-src="Replace/alert%20stinger/1%EB%B2%88.ogg" aria-label="1번 재생">▶</button>
+  <div class="body"><div class="desc">현악 &#x27;쾅&#x27; 충격음 뒤 꼬리, 3.7초</div><div class="src"><a href="https://freesound.org/people/nomiqbomi/sounds/578382/" target="_blank" rel="noopener">Shock Stab 12</a> · nomiqbomi · <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0</a><br><span class="muted">Freesound (HQ 미리듣기) · 크기 -2.9dB 맞춤</span></div></div>
+  <span class="dur">3.67초</span><span class="lv " title="50ms RMS 최댓값">-14dB</span>
+</li><li class="cand">
+  <span class="num">2번</span>
+  <button class="play" data-src="Replace/alert%20stinger/2%EB%B2%88.ogg" aria-label="2번 재생">▶</button>
+  <div class="body"><div class="desc">짧은 공포 스팅어 — 갇힌 느낌, 길게 사라짐</div><div class="src"><a href="https://freesound.org/people/xkeril/sounds/706754/" target="_blank" rel="noopener">You&#x27;ve been trapped (short sting)</a> · xkeril · <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0</a><br><span class="muted">Freesound (HQ 미리듣기) · 크기 +6.4dB 맞춤</span></div></div>
+  <span class="dur">7.50초</span><span class="lv " title="50ms RMS 최댓값">-14dB</span>
+</li><li class="cand">
+  <span class="num">3번</span>
+  <button class="play" data-src="Replace/alert%20stinger/3%EB%B2%88.ogg" aria-label="3번 재생">▶</button>
+  <div class="body"><div class="desc">뜯는 현 공포 스팅어, 지금 소리처럼 6초 이상</div><div class="src"><a href="https://freesound.org/people/zombieallen/sounds/725225/" target="_blank" rel="noopener">Plucked Horror Stinger</a> · zombieallen · <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0</a><br><span class="muted">Freesound (HQ 미리듣기) · 크기 +9.3dB 맞춤</span></div></div>
+  <span class="dur">7.44초</span><span class="lv " title="50ms RMS 최댓값">-14dB</span>
+</li></ol></section><h3 class="group" id="g-동물">동물</h3><section class="moment"><h2>animal_cat_pickup.wav.mp3</h2><p class="where">고양이를 주울 때 · AnimalFlee.prefab:132 → AnimalRescue.cs:234</p><ol><li class="cand">
+  <span class="num">지금</span>
+  <button class="play" data-src="../../Assets/Audio/animal_cat_pickup.wav.mp3" aria-label="지금 재생">▶</button>
+  <div class="body"><div class="desc">지금 게임에 연결된 소리</div><div class="src">Assets/Audio/animal_cat_pickup.wav.mp3 · 출처 미확인</div></div>
+  <span class="dur">1.22초</span><span class="lv " title="50ms RMS 최댓값">-4dB</span>
+</li><li class="cand">
+  <span class="num">1번</span>
+  <button class="play" data-src="Replace/animal_cat_pickup/1%EB%B2%88.ogg" aria-label="1번 재생">▶</button>
+  <div class="body"><div class="desc">짧고 또렷한 &#x27;냐옹&#x27;</div><div class="src"><a href="https://freesound.org/people/Mafon2/sounds/436541/" target="_blank" rel="noopener">Cat Meow</a> · Mafon2 · <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0</a><br><span class="muted">Freesound (HQ 미리듣기) · 크기 +1.9dB 맞춤</span></div></div>
+  <span class="dur">0.57초</span><span class="lv " title="50ms RMS 최댓값">-7dB</span>
+</li><li class="cand">
+  <span class="num">2번</span>
+  <button class="play" data-src="Replace/animal_cat_pickup/2%EB%B2%88.ogg" aria-label="2번 재생">▶</button>
+  <div class="body"><div class="desc">보통 길이 고양이 울음</div><div class="src"><a href="https://freesound.org/people/TRNGLE/sounds/362652/" target="_blank" rel="noopener">Cat meow</a> · TRNGLE · <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0</a><br><span class="muted">Freesound (HQ 미리듣기) · 크기 +4.1dB 맞춤</span></div></div>
+  <span class="dur">1.17초</span><span class="lv lv-low" title="50ms RMS 최댓값">-17dB</span>
+</li><li class="cand">
+  <span class="num">3번</span>
+  <button class="play" data-src="Replace/animal_cat_pickup/3%EB%B2%88.ogg" aria-label="3번 재생">▶</button>
+  <div class="body"><div class="desc">부드러운 짧은 냐옹(앞 무음 잘라냄)</div><div class="src"><a href="https://freesound.org/people/skymary/sounds/412017/" target="_blank" rel="noopener">cat meow short</a> · skymary · <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0</a><br><span class="muted">Freesound (HQ 미리듣기) · 원본 1.8초 중 0.20~1.35초 · 크기 +9.0dB 맞춤</span></div></div>
+  <span class="dur">1.15초</span><span class="lv lv-low" title="50ms RMS 최댓값">-12dB</span>
+</li></ol></section><section class="moment"><h2>animal_wombat_pickup.wav.mp3</h2><p class="where">코알라를 주울 때(파일 이름은 웜뱃) · AnimalWander.prefab:224</p><ol><li class="cand">
+  <span class="num">지금</span>
+  <button class="play" data-src="../../Assets/Audio/animal_wombat_pickup.wav.mp3" aria-label="지금 재생">▶</button>
+  <div class="body"><div class="desc">지금 게임에 연결된 소리</div><div class="src">Assets/Audio/animal_wombat_pickup.wav.mp3 · 출처 미확인</div></div>
+  <span class="dur">1.10초</span><span class="lv " title="50ms RMS 최댓값">-17dB</span>
+</li><li class="cand">
+  <span class="num">1번</span>
+  <button class="play" data-src="Replace/animal_wombat_pickup/1%EB%B2%88.ogg" aria-label="1번 재생">▶</button>
+  <div class="body"><div class="desc">짧은 &#x27;꿀&#x27; 콧소리 — 작은 동물 투덜거림 느낌</div><div class="src"><a href="https://freesound.org/people/qubodup/sounds/442907/" target="_blank" rel="noopener">Pig Grunt</a> · qubodup · <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0</a><br><span class="muted">Freesound (HQ 미리듣기) · 크기 +6.1dB 맞춤</span></div></div>
+  <span class="dur">0.38초</span><span class="lv " title="50ms RMS 최댓값">-18dB</span>
+</li><li class="cand">
+  <span class="num">2번</span>
+  <button class="play" data-src="Replace/animal_wombat_pickup/2%EB%B2%88.ogg" aria-label="2번 재생">▶</button>
+  <div class="body"><div class="desc">돼지 꿀꿀+짧은 끽, 조금 김</div><div class="src"><a href="https://freesound.org/people/JarredGibb/sounds/233177/" target="_blank" rel="noopener">Pig - Grunt and Squeal 4 - 96kHz.wav</a> · JarredGibb · <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0</a><br><span class="muted">Freesound (HQ 미리듣기) · 크기 +1.9dB 맞춤</span></div></div>
+  <span class="dur">1.18초</span><span class="lv " title="50ms RMS 최댓값">-17dB</span>
+</li><li class="cand">
+  <span class="num">3번</span>
+  <button class="play" data-src="Replace/animal_wombat_pickup/3%EB%B2%88.ogg" aria-label="3번 재생">▶</button>
+  <div class="body"><div class="desc">기니피그 &#x27;꾹&#x27; 한 번(첫 울음만)</div><div class="src"><a href="https://freesound.org/people/RICHERlandTV/sounds/435748/" target="_blank" rel="noopener">Guineapig</a> · RICHERlandTV · <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0</a><br><span class="muted">Freesound (HQ 미리듣기) · 원본 1.5초 중 0.05~0.65초 · 크기 -3.2dB 맞춤</span></div></div>
+  <span class="dur">0.60초</span><span class="lv " title="50ms RMS 최댓값">-17dB</span>
+</li></ol></section><section class="moment"><h2>animal_redpanda_pickup.mp3</h2><p class="where">레서판다를 주울 때 · AnimalSoundFlee.prefab:133</p><ol><li class="cand">
+  <span class="num">지금</span>
+  <button class="play" data-src="../../Assets/Audio/animal_redpanda_pickup.mp3" aria-label="지금 재생">▶</button>
+  <div class="body"><div class="desc">지금 게임에 연결된 소리</div><div class="src">Assets/Audio/animal_redpanda_pickup.mp3 · 출처 미확인</div></div>
+  <span class="dur">1.61초</span><span class="lv " title="50ms RMS 최댓값">-14dB</span>
+</li><li class="cand">
+  <span class="num">1번</span>
+  <button class="play" data-src="Replace/animal_redpanda_pickup/1%EB%B2%88.ogg" aria-label="1번 재생">▶</button>
+  <div class="body"><div class="desc">만화풍 작은 &#x27;찍&#x27; 소리</div><div class="src"><a href="https://freesound.org/people/Breviceps/sounds/445958/" target="_blank" rel="noopener">Cartoon - Bat / Mouse Squeak</a> · Breviceps · <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0</a><br><span class="muted">Freesound (HQ 미리듣기) · 크기 +6.4dB 맞춤</span></div></div>
+  <span class="dur">0.42초</span><span class="lv " title="50ms RMS 최댓값">-14dB</span>
+</li><li class="cand">
+  <span class="num">2번</span>
+  <button class="play" data-src="Replace/animal_redpanda_pickup/2%EB%B2%88.ogg" aria-label="2번 재생">▶</button>
+  <div class="body"><div class="desc">생쥐 찍찍(녹음), 1초 이내</div><div class="src"><a href="https://freesound.org/people/AntumDeluge/sounds/188043/" target="_blank" rel="noopener">Mouse</a> · AntumDeluge · <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0</a><br><span class="muted">Freesound (HQ 미리듣기) · 크기 +8.2dB 맞춤</span></div></div>
+  <span class="dur">0.93초</span><span class="lv " title="50ms RMS 최댓값">-14dB</span>
+</li><li class="cand">
+  <span class="num">3번</span>
+  <button class="play" data-src="Replace/animal_redpanda_pickup/3%EB%B2%88.ogg" aria-label="3번 재생">▶</button>
+  <div class="body"><div class="desc">쥐 찍찍 여러 번, 1.5초</div><div class="src"><a href="https://freesound.org/people/toefur/sounds/288941/" target="_blank" rel="noopener">rat-squeak.wav</a> · toefur · <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0</a><br><span class="muted">Freesound (HQ 미리듣기) · 크기 -2.3dB 맞춤</span></div></div>
+  <span class="dur">1.45초</span><span class="lv " title="50ms RMS 최댓값">-14dB</span>
+</li></ol></section><section class="moment"><h2>animal_turtle_hide and emerge.wav</h2><p class="where">거북이 숨을 때·나올 때·숨은 채 줍기 거절(세 순간 같은 소리) · AnimalTurtle.cs:263, :270</p><ol><li class="cand">
+  <span class="num">지금</span>
+  <button class="play" data-src="../../Assets/Audio/animal_turtle_hide%20and%20emerge.wav" aria-label="지금 재생">▶</button>
+  <div class="body"><div class="desc">지금 게임에 연결된 소리</div><div class="src">Assets/Audio/animal_turtle_hide and emerge.wav · 출처 미확인</div></div>
+  <span class="dur">1.03초</span><span class="lv " title="50ms RMS 최댓값">-14dB</span>
+</li><li class="cand">
+  <span class="num">1번</span>
+  <button class="play" data-src="Replace/animal_turtle_hide%20and%20emerge/1%EB%B2%88.ogg" aria-label="1번 재생">▶</button>
+  <div class="body"><div class="desc">천 스치는 &#x27;슥&#x27; — 등껍질로 쏙 들어가는 느낌</div><div class="src"><a href="https://kenney.nl/assets/rpg-audio" target="_blank" rel="noopener">cloth2.ogg (RPG Audio)</a> · Kenney · <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0</a><br><span class="muted">Kenney — 프로젝트에 이미 있는 팩 · 크기 +5.8dB 맞춤</span></div></div>
+  <span class="dur">0.44초</span><span class="lv " title="50ms RMS 최댓값">-15dB</span>
+</li><li class="cand">
+  <span class="num">2번</span>
+  <button class="play" data-src="Replace/animal_turtle_hide%20and%20emerge/2%EB%B2%88.ogg" aria-label="2번 재생">▶</button>
+  <div class="body"><div class="desc">가벼운 나무 &#x27;똑&#x27; — 딱딱한 등껍질</div><div class="src"><a href="https://kenney.nl/assets/impact-sounds" target="_blank" rel="noopener">impactWood_light_001.ogg (Impact Sounds)</a> · Kenney · <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0</a><br><span class="muted">Kenney — 프로젝트에 이미 있는 팩 · 크기 -3.1dB 맞춤</span></div></div>
+  <span class="dur">0.26초</span><span class="lv " title="50ms RMS 최댓값">-17dB</span>
+</li><li class="cand">
+  <span class="num">3번</span>
+  <button class="play" data-src="Replace/animal_turtle_hide%20and%20emerge/3%EB%B2%88.ogg" aria-label="3번 재생">▶</button>
+  <div class="body"><div class="desc">부드러운 &#x27;툭&#x27;, 아주 짧음</div><div class="src"><a href="https://kenney.nl/assets/impact-sounds" target="_blank" rel="noopener">impactSoft_medium_002.ogg (Impact Sounds)</a> · Kenney · <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0</a><br><span class="muted">Kenney — 프로젝트에 이미 있는 팩 · 크기 -7.6dB 맞춤</span></div></div>
+  <span class="dur">0.13초</span><span class="lv " title="50ms RMS 최댓값">-14dB</span>
+</li></ol></section><section class="moment"><h2>animal_turtle_pickup.wav</h2><p class="where">거북을 주울 때(조사 표에선 &#x27;약함&#x27;, 출처도 미확인) · AnimalTurtle.prefab:132</p><ol><li class="cand">
+  <span class="num">지금</span>
+  <button class="play" data-src="../../Assets/Audio/animal_turtle_pickup.wav" aria-label="지금 재생">▶</button>
+  <div class="body"><div class="desc">지금 게임에 연결된 소리</div><div class="src">Assets/Audio/animal_turtle_pickup.wav · 출처 미확인</div></div>
+  <span class="dur">10.03초</span><span class="lv " title="50ms RMS 최댓값">-22dB</span>
+</li><li class="cand">
+  <span class="num">1번</span>
+  <button class="play" data-src="Replace/animal_turtle_pickup/1%EB%B2%88.ogg" aria-label="1번 재생">▶</button>
+  <div class="body"><div class="desc">묵직한 나무 &#x27;톡&#x27; — 등껍질을 드는 느낌</div><div class="src"><a href="https://kenney.nl/assets/impact-sounds" target="_blank" rel="noopener">impactWood_medium_000.ogg (Impact Sounds)</a> · Kenney · <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0</a><br><span class="muted">Kenney — 프로젝트에 이미 있는 팩 · 크기 -10.4dB 맞춤</span></div></div>
+  <span class="dur">0.33초</span><span class="lv " title="50ms RMS 최댓값">-22dB</span>
+</li><li class="cand">
+  <span class="num">2번</span>
+  <button class="play" data-src="Replace/animal_turtle_pickup/2%EB%B2%88.ogg" aria-label="2번 재생">▶</button>
+  <div class="body"><div class="desc">짧고 가벼운 &#x27;탁&#x27;</div><div class="src"><a href="https://kenney.nl/assets/impact-sounds" target="_blank" rel="noopener">impactGeneric_light_001.ogg (Impact Sounds)</a> · Kenney · <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0</a><br><span class="muted">Kenney — 프로젝트에 이미 있는 팩 · 크기 -8.5dB 맞춤</span></div></div>
+  <span class="dur">0.11초</span><span class="lv " title="50ms RMS 최댓값">-22dB</span>
+</li><li class="cand">
+  <span class="num">3번</span>
+  <button class="play" data-src="Replace/animal_turtle_pickup/3%EB%B2%88.ogg" aria-label="3번 재생">▶</button>
+  <div class="body"><div class="desc">실제 거북(설카타) 짧은 울음, 아주 작게 녹음돼 크게 키움</div><div class="src"><a href="https://freesound.org/people/TheKingOfGeeks360/sounds/871251/" target="_blank" rel="noopener">Reptiles - Sulcata Tortoise; Breeding Honk from Male</a> · TheKingOfGeeks360 · <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0</a><br><span class="muted">Freesound (HQ 미리듣기) · 크기 +19.0dB 맞춤</span></div></div>
+  <span class="dur">0.31초</span><span class="lv " title="50ms RMS 최댓값">-22dB</span>
+</li></ol></section><section class="moment"><h2>animal_goose_fly.mp3</h2><p class="where">거위가 날아오를 때(0~0.8초 구간만 씀) · AnimalGoose.cs:141</p><ol><li class="cand">
+  <span class="num">지금</span>
+  <button class="play" data-src="../../Assets/Audio/animal_goose_fly.mp3" data-end="0.8" aria-label="지금 재생">▶</button>
+  <div class="body"><div class="desc">지금 게임에 연결된 소리 (게임처럼 0~0.8초만 재생)</div><div class="src">Assets/Audio/animal_goose_fly.mp3 · 출처 미확인</div></div>
+  <span class="dur">0.80초</span><span class="lv " title="50ms RMS 최댓값">-14dB</span>
+</li><li class="cand">
+  <span class="num">1번</span>
+  <button class="play" data-src="Replace/animal_goose_fly/1%EB%B2%88.ogg" aria-label="1번 재생">▶</button>
+  <div class="body"><div class="desc">천 펄럭 — 날갯짓 비슷</div><div class="src"><a href="https://kenney.nl/assets/rpg-audio" target="_blank" rel="noopener">cloth1.ogg (RPG Audio)</a> · Kenney · <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0</a><br><span class="muted">Kenney — 프로젝트에 이미 있는 팩 · 크기 +0.3dB 맞춤</span></div></div>
+  <span class="dur">0.66초</span><span class="lv " title="50ms RMS 최댓값">-17dB</span>
+</li><li class="cand">
+  <span class="num">2번</span>
+  <button class="play" data-src="Replace/animal_goose_fly/2%EB%B2%88.ogg" aria-label="2번 재생">▶</button>
+  <div class="body"><div class="desc">날갯짓 한 번(녹음)</div><div class="src"><a href="https://freesound.org/people/_stubb/sounds/389634/" target="_blank" rel="noopener">Wing Flap 1.wav</a> · _stubb · <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0</a><br><span class="muted">Freesound (HQ 미리듣기) · 크기 +11.8dB 맞춤</span></div></div>
+  <span class="dur">0.95초</span><span class="lv " title="50ms RMS 최댓값">-15dB</span>
+</li><li class="cand">
+  <span class="num">3번</span>
+  <button class="play" data-src="Replace/animal_goose_fly/3%EB%B2%88.ogg" aria-label="3번 재생">▶</button>
+  <div class="body"><div class="desc">오리 날갯짓 여러 번(가운데 부분)</div><div class="src"><a href="https://freesound.org/people/OwennewO/sounds/719107/" target="_blank" rel="noopener">Duck Flapping Wings</a> · OwennewO · <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0</a><br><span class="muted">Freesound (HQ 미리듣기) · 원본 2.4초 중 0.60~1.90초 · 크기 +6.4dB 맞춤</span></div></div>
+  <span class="dur">1.32초</span><span class="lv " title="50ms RMS 최댓값">-14dB</span>
+</li></ol></section><section class="moment"><h2>animal_goose_hit.mp3</h2><p class="where">거위가 맞을 때 · AnimalGoose.cs:317</p><ol><li class="cand">
+  <span class="num">지금</span>
+  <button class="play" data-src="../../Assets/Audio/animal_goose_hit.mp3" aria-label="지금 재생">▶</button>
+  <div class="body"><div class="desc">지금 게임에 연결된 소리</div><div class="src">Assets/Audio/animal_goose_hit.mp3 · 출처 미확인</div></div>
+  <span class="dur">1.61초</span><span class="lv " title="50ms RMS 최댓값">-19dB</span>
+</li><li class="cand">
+  <span class="num">1번</span>
+  <button class="play" data-src="Replace/animal_goose_hit/1%EB%B2%88.ogg" aria-label="1번 재생">▶</button>
+  <div class="body"><div class="desc">거위 &#x27;꽥&#x27; 한 번</div><div class="src"><a href="https://freesound.org/people/jahjahjahjah/sounds/805297/" target="_blank" rel="noopener">goose honk</a> · jahjahjahjah · <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0</a><br><span class="muted">Freesound (HQ 미리듣기) · 크기 +10.2dB 맞춤</span></div></div>
+  <span class="dur">0.67초</span><span class="lv " title="50ms RMS 최댓값">-19dB</span>
+</li><li class="cand">
+  <span class="num">2번</span>
+  <button class="play" data-src="Replace/animal_goose_hit/2%EB%B2%88.ogg" aria-label="2번 재생">▶</button>
+  <div class="body"><div class="desc">크고 높은 거위 울음</div><div class="src"><a href="https://freesound.org/people/el_boss/sounds/740197/" target="_blank" rel="noopener">Goose Trumpet (loud honk) - Best Capture</a> · el_boss · <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0</a><br><span class="muted">Freesound (HQ 미리듣기) · 크기 -6.1dB 맞춤</span></div></div>
+  <span class="dur">0.53초</span><span class="lv " title="50ms RMS 최댓값">-19dB</span>
+</li><li class="cand">
+  <span class="num">3번</span>
+  <button class="play" data-src="Replace/animal_goose_hit/3%EB%B2%88.ogg" aria-label="3번 재생">▶</button>
+  <div class="body"><div class="desc">화난 거위 &#x27;쉬익&#x27; 위협음</div><div class="src"><a href="https://freesound.org/people/TheKingOfGeeks360/sounds/844558/" target="_blank" rel="noopener">Waterfowl - White Chinese Goose; Hiss</a> · TheKingOfGeeks360 · <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0</a><br><span class="muted">Freesound (HQ 미리듣기) · 크기 -5.3dB 맞춤</span></div></div>
+  <span class="dur">1.55초</span><span class="lv " title="50ms RMS 최댓값">-20dB</span>
+</li></ol></section><h3 class="group" id="g-UI">UI</h3><section class="moment"><h2>fail buzzer.mp3</h2><p class="where">게임오버: 목표 미달(ShelterSettlement.cs:60), 트럭에서 포기(TruckHubPoint.cs:175). 체력 0은 이제 jingles_PIZZI01</p><ol><li class="cand">
+  <span class="num">지금</span>
+  <button class="play" data-src="../../Assets/Audio/fail%20buzzer.mp3" aria-label="지금 재생">▶</button>
+  <div class="body"><div class="desc">지금 게임에 연결된 소리</div><div class="src">Assets/Audio/fail buzzer.mp3 · 출처 미확인</div></div>
+  <span class="dur">3.53초</span><span class="lv " title="50ms RMS 최댓값">-5dB</span>
+</li><li class="cand">
+  <span class="num">1번</span>
+  <button class="play" data-src="Replace/fail%20buzzer/1%EB%B2%88.ogg" aria-label="1번 재생">▶</button>
+  <div class="body"><div class="desc">짧은 &#x27;삐빅&#x27; 오류음</div><div class="src"><a href="https://kenney.nl/assets/interface-sounds" target="_blank" rel="noopener">error_005.ogg (Interface Sounds)</a> · Kenney · <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0</a><br><span class="muted">Kenney — 프로젝트에 이미 있는 팩 · 크기 +0.0dB 맞춤</span></div></div>
+  <span class="dur">0.50초</span><span class="lv lv-low" title="50ms RMS 최댓값">-11dB</span>
+</li><li class="cand">
+  <span class="num">2번</span>
+  <button class="play" data-src="Replace/fail%20buzzer/2%EB%B2%88.ogg" aria-label="2번 재생">▶</button>
+  <div class="body"><div class="desc">낮게 내려가는 전자음</div><div class="src"><a href="https://kenney.nl/assets/digital-audio" target="_blank" rel="noopener">lowDown.ogg (Digital Audio)</a> · Kenney · <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0</a><br><span class="muted">Kenney — 다른 CC0 팩 · 크기 -0.4dB 맞춤</span></div></div>
+  <span class="dur">0.78초</span><span class="lv " title="50ms RMS 최댓값">-7dB</span>
+</li><li class="cand">
+  <span class="num">3번</span>
+  <button class="play" data-src="Replace/fail%20buzzer/3%EB%B2%88.ogg" aria-label="3번 재생">▶</button>
+  <div class="body"><div class="desc">세 음으로 떨어지는 실패음, 1.3초</div><div class="src"><a href="https://kenney.nl/assets/digital-audio" target="_blank" rel="noopener">zapThreeToneDown.ogg (Digital Audio)</a> · Kenney · <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0</a><br><span class="muted">Kenney — 다른 CC0 팩 · 크기 -1.8dB 맞춤</span></div></div>
+  <span class="dur">1.33초</span><span class="lv " title="50ms RMS 최댓값">-5dB</span>
+</li></ol></section><section class="moment"><h2>success chime.mp3</h2><p class="where">하루 성공·게임 클리어(ShelterSettlement.cs:53, :65)</p><ol><li class="cand">
+  <span class="num">지금</span>
+  <button class="play" data-src="../../Assets/Audio/success%20chime.mp3" aria-label="지금 재생">▶</button>
+  <div class="body"><div class="desc">지금 게임에 연결된 소리</div><div class="src">Assets/Audio/success chime.mp3 · 출처 미확인</div></div>
+  <span class="dur">1.62초</span><span class="lv " title="50ms RMS 최댓값">-8dB</span>
+</li><li class="cand">
+  <span class="num">1번</span>
+  <button class="play" data-src="Replace/success%20chime/1%EB%B2%88.ogg" aria-label="1번 재생">▶</button>
+  <div class="body"><div class="desc">밝은 확인 &#x27;띠링&#x27;</div><div class="src"><a href="https://kenney.nl/assets/interface-sounds" target="_blank" rel="noopener">confirmation_004.ogg (Interface Sounds)</a> · Kenney · <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0</a><br><span class="muted">Kenney — 프로젝트에 이미 있는 팩 · 크기 -2.6dB 맞춤</span></div></div>
+  <span class="dur">0.49초</span><span class="lv " title="50ms RMS 최댓값">-8dB</span>
+</li><li class="cand">
+  <span class="num">2번</span>
+  <button class="play" data-src="Replace/success%20chime/2%EB%B2%88.ogg" aria-label="2번 재생">▶</button>
+  <div class="body"><div class="desc">세 음으로 올라가는 성공음, 1.2초</div><div class="src"><a href="https://kenney.nl/assets/digital-audio" target="_blank" rel="noopener">zapThreeToneUp.ogg (Digital Audio)</a> · Kenney · <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0</a><br><span class="muted">Kenney — 다른 CC0 팩 · 크기 -5.0dB 맞춤</span></div></div>
+  <span class="dur">1.20초</span><span class="lv " title="50ms RMS 최댓값">-8dB</span>
+</li><li class="cand">
+  <span class="num">3번</span>
+  <button class="play" data-src="Replace/success%20chime/3%EB%B2%88.ogg" aria-label="3번 재생">▶</button>
+  <div class="body"><div class="desc">짧은 세 음 차임</div><div class="src"><a href="https://kenney.nl/assets/digital-audio" target="_blank" rel="noopener">threeTone2.ogg (Digital Audio)</a> · Kenney · <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0</a><br><span class="muted">Kenney — 다른 CC0 팩 · 크기 -0.6dB 맞춤</span></div></div>
+  <span class="dur">0.89초</span><span class="lv " title="50ms RMS 최댓값">-8dB</span>
+</li></ol></section><h3 class="group" id="g-배경음">배경음</h3><section class="moment"><h2>cozy ambient.mp3</h2><p class="where">트럭 안 배경음 · AudioManager.cs truckMusicClip</p><ol><li class="cand">
+  <span class="num">지금</span>
+  <button class="play" data-src="../../Assets/Audio/cozy%20ambient.mp3" aria-label="지금 재생">▶</button>
+  <div class="body"><div class="desc">지금 게임에 연결된 소리</div><div class="src">Assets/Audio/cozy ambient.mp3 · 출처 미확인</div></div>
+  <span class="dur">30.04초</span><span class="lv " title="50ms RMS 평균">평균-16dB</span>
+</li><li class="cand">
+  <span class="num">1번</span>
+  <button class="play" data-src="Replace/cozy%20ambient/1%EB%B2%88.ogg" aria-label="1번 재생">▶</button>
+  <div class="body"><div class="desc">아늑한 퍼즐 게임풍, 가벼운 박자</div><div class="src"><a href="https://opengameart.org/content/cozy-puzzle-in-game-1" target="_blank" rel="noopener">Cozy Puzzle In-Game 1</a> · MintoDog · <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0</a><br><span class="muted">OpenGameArt · 원본 130초 중 앞 90초(끝 3초 페이드) · 크기 -3.4dB 맞춤</span></div></div>
+  <span class="dur">90.00초</span><span class="lv " title="50ms RMS 평균">평균-16dB</span>
+</li><li class="cand">
+  <span class="num">2번</span>
+  <button class="play" data-src="Replace/cozy%20ambient/2%EB%B2%88.ogg" aria-label="2번 재생">▶</button>
+  <div class="body"><div class="desc">모닥불 옆처럼 잔잔한 반복곡</div><div class="src"><a href="https://opengameart.org/content/a-small-fire-will-do-calming-loop" target="_blank" rel="noopener">A Small Fire Will Do (Calming Loop)</a> · Trex0n · <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0</a><br><span class="muted">OpenGameArt · 원본 전체 64초 · 크기 +4.7dB 맞춤</span></div></div>
+  <span class="dur">64.00초</span><span class="lv " title="50ms RMS 평균">평균-17dB</span>
+</li><li class="cand">
+  <span class="num">3번</span>
+  <button class="play" data-src="Replace/cozy%20ambient/3%EB%B2%88.ogg" aria-label="3번 재생">▶</button>
+  <div class="body"><div class="desc">따뜻한 어쿠스틱 느낌</div><div class="src"><a href="https://opengameart.org/content/apple-cider" target="_blank" rel="noopener">Apple Cider</a> · Zane Little Music · <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0</a><br><span class="muted">OpenGameArt · 원본 200초 중 앞 90초(끝 3초 페이드) · 크기 -3.3dB 맞춤</span></div></div>
+  <span class="dur">90.00초</span><span class="lv " title="50ms RMS 평균">평균-18dB</span>
+</li></ol></section><section class="moment"><h2>VillageScene.mp3</h2><p class="where">마을·보호소 배경음(같은 곡) · AudioManager.cs villageMusicClip</p><ol><li class="cand">
+  <span class="num">지금</span>
+  <button class="play" data-src="../../Assets/Audio/VillageScene.mp3" aria-label="지금 재생">▶</button>
+  <div class="body"><div class="desc">지금 게임에 연결된 소리</div><div class="src">Assets/Audio/VillageScene.mp3 · 출처 미확인</div></div>
+  <span class="dur">21.72초</span><span class="lv " title="50ms RMS 평균">평균-14dB</span>
+</li><li class="cand">
+  <span class="num">1번</span>
+  <button class="play" data-src="Replace/VillageScene/1%EB%B2%88.ogg" aria-label="1번 재생">▶</button>
+  <div class="body"><div class="desc">밝은 마을 테마, 동양풍 악기</div><div class="src"><a href="https://opengameart.org/content/hot-springs-town" target="_blank" rel="noopener">Hot Springs Town</a> · Kistol · <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0</a><br><span class="muted">OpenGameArt · 원본 160초 중 앞 90초(끝 3초 페이드) · 크기 -1.9dB 맞춤</span></div></div>
+  <span class="dur">90.00초</span><span class="lv " title="50ms RMS 평균">평균-17dB</span>
+</li><li class="cand">
+  <span class="num">2번</span>
+  <button class="play" data-src="Replace/VillageScene/2%EB%B2%88.ogg" aria-label="2번 재생">▶</button>
+  <div class="body"><div class="desc">느긋한 보사노바 마을곡</div><div class="src"><a href="https://opengameart.org/content/bossa-town" target="_blank" rel="noopener">Bossa Town</a> · KarateStudios · <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0</a><br><span class="muted">OpenGameArt · 원본 100초 중 앞 90초(끝 3초 페이드) · 크기 -1.9dB 맞춤</span></div></div>
+  <span class="dur">90.00초</span><span class="lv lv-low" title="50ms RMS 평균">평균-22dB</span>
+</li><li class="cand">
+  <span class="num">3번</span>
+  <button class="play" data-src="Replace/VillageScene/3%EB%B2%88.ogg" aria-label="3번 재생">▶</button>
+  <div class="body"><div class="desc">RPG 새 마을 테마, 산뜻함</div><div class="src"><a href="https://opengameart.org/content/a-new-town-rpg-theme" target="_blank" rel="noopener">A New Town (RPG Theme)</a> · cynicmusic · <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0</a><br><span class="muted">OpenGameArt · 원본 전체 62초 · 크기 -2.8dB 맞춤</span></div></div>
+  <span class="dur">62.20초</span><span class="lv " title="50ms RMS 평균">평균-19dB</span>
+</li></ol></section>
+</main>
+<script>
+const audio = new Audio(); let cur = null, endAt = null;
+function stop() { audio.pause(); if (cur) { cur.classList.remove('on'); cur.textContent = '▶'; } cur = null; }
+document.addEventListener('click', e => {
+  const b = e.target.closest('.play'); if (!b) return;
+  if (cur === b) { stop(); return; }
+  stop(); cur = b; endAt = b.dataset.end ? parseFloat(b.dataset.end) : null;
+  audio.src = b.dataset.src; audio.currentTime = 0;
+  b.classList.add('on'); b.textContent = '■';
+  audio.play().catch(() => { b.textContent = '!'; b.title = '재생 실패: ' + b.dataset.src; });
+});
+audio.addEventListener('timeupdate', () => { if (endAt !== null && audio.currentTime >= endAt) stop(); });
+audio.addEventListener('ended', stop);
+</script>
+</body></html>
