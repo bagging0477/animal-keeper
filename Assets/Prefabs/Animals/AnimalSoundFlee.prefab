@@ -130,7 +130,7 @@ MonoBehaviour:
   minWeight: 1
   maxWeight: 10
   promptText: {fileID: 0}
-  pickupSound: {fileID: 8300000, guid: 1d7561f4b15b70747897b71af6319c54, type: 3}
+  pickupSound: {fileID: 8300000, guid: de4ca7f326204520a1208d6cdc0d6790, type: 3}
   playPickupSoundSegment: 0
   pickupSoundStartTime: 7
   pickupSoundEndTime: 8

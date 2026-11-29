@@ -27,7 +27,7 @@
 
 - **Impact Sounds** by Kenney — 다트 명중(impactSoft_medium_001), 몬스터 쓰러짐(impactSoft_heavy_000), 코뿔소 벽 충돌(impactWood_heavy_000), 마을 시간대 바뀜 종소리(impactBell_heavy_000), 발소리(footstep_grass·concrete·wood·carpet 000·003). CC0.
   - https://kenney.nl/assets/impact-sounds
-- **RPG Audio** by Kenney — 포획망 명중(dropLeather), 기본 줍기 소리(handleSmallLeather, 크기 +9.1dB 보정), 박쥐 경고음(cloth4, 크기 +12.8dB 보정), 소리반응형 공격(knifeSlice), 카드 닫기(bookClose), 도감 열기·넘기기(bookFlip2, 크기 +17.3dB 보정). CC0.
+- **RPG Audio** by Kenney — 포획망 명중(dropLeather), 기본 줍기 소리(handleSmallLeather, 크기 +9.1dB 보정), 박쥐 경고음(cloth4, 크기 +12.8dB 보정), 소리반응형 공격(knifeSlice), 카드 닫기(bookClose), 도감 열기·넘기기(bookFlip2, 크기 +17.3dB 보정), 거북 숨기·나오기(cloth2, 크기 +6.0dB 보정). CC0.
   - https://kenney.nl/assets/rpg-audio
 - **Sci-fi Sounds** by Kenney — 폭탄 폭발(lowFrequency_explosion_001), 지뢰 폭발(explosionCrunch_000). CC0.
   - https://kenney.nl/assets/sci-fi-sounds
@@ -51,9 +51,27 @@
 - **Video Game Squeak** by Breviceps — 박쥐 공격(bat_attack_squeak, 한 채널만 모노로). CC0.
   - https://freesound.org/people/Breviceps/sounds/468442/
   - 라이선스: https://creativecommons.org/publicdomain/zero/1.0/
-- 효과음·배경음 16개 — 출처 확인 필요
-  - 마을 배경음, 트럭 배경음, 추격 경고음, 마취총, 피격, 포획망, 하루 성공·실패
-  - 고양이·코알라·레서판다·거북·거위 소리
+- **Swing Woosh** by Jofae — 포획망 휘두르기(net_swing_whoosh, 크기 +11.4dB 보정). CC0.
+  - https://freesound.org/people/Jofae/sounds/389590/
+  - 라이선스: https://creativecommons.org/publicdomain/zero/1.0/
+- **cat meow short** by skymary — 고양이 줍기(cat_pickup_meow, 0.2~1.35초 구간, 크기 +8.6dB 보정). CC0.
+  - https://freesound.org/people/skymary/sounds/412017/
+  - 라이선스: https://creativecommons.org/publicdomain/zero/1.0/
+- **Cartoon - Bat / Mouse Squeak** by Breviceps — 레서판다 줍기(redpanda_pickup_squeak). CC0.
+  - https://freesound.org/people/Breviceps/sounds/445958/
+  - 라이선스: https://creativecommons.org/publicdomain/zero/1.0/
+- **Reptiles - Sulcata Tortoise; Breeding Honk from Male** by TheKingOfGeeks360 — 거북 줍기(turtle_pickup_honk, 크기 +28.4dB 보정). CC0.
+  - https://freesound.org/people/TheKingOfGeeks360/sounds/871251/
+  - 라이선스: https://creativecommons.org/publicdomain/zero/1.0/
+- **Goose Trumpet (loud honk) - Best Capture** by el_boss — 거위 피격(goose_hit_honk, 크기 −5.9dB 보정). CC0.
+  - https://freesound.org/people/el_boss/sounds/740197/
+  - 라이선스: https://creativecommons.org/publicdomain/zero/1.0/
+- **Duck Flapping Wings** by OwennewO — 거위 날아오르기 날갯짓(goose_fly_wings, 0.6~1.9초 구간, 크기 +5.5dB 보정, 옛 소리와 함께 재생). CC0.
+  - https://freesound.org/people/OwennewO/sounds/719107/
+  - 라이선스: https://creativecommons.org/publicdomain/zero/1.0/
+- 효과음·배경음 9개 — 출처 확인 필요
+  - 마을 배경음, 트럭 배경음, 추격 경고음, 마취총, 피격, 하루 성공·실패
+  - 코알라 줍기, 거위 날아오르기(옛 소리)
 
 ## 글꼴
 

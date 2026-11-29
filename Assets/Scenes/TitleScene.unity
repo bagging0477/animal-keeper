@@ -3688,7 +3688,7 @@ MonoBehaviour:
   chaseGroup: {fileID: -7755426217631057507, guid: 975c066eab6b1184d90484b04dee0fe7, type: 2}
   pickupClip: {fileID: 8300000, guid: 95627a54c9b1410f9bbdcedda9bd7441, type: 3}
   hitClip: {fileID: 8300000, guid: ed81729fe3464804aab12593feecf617, type: 3}
-  netSwingClip: {fileID: 8300000, guid: e72d311dae0b2704384056cd85d3ca40, type: 3}
+  netSwingClip: {fileID: 8300000, guid: 345270e300644d7483e900f12e5c86bc, type: 3}
   tranquilizerShotClip: {fileID: 8300000, guid: ce00b0950c3b27d44a9d089f9dec37e1, type: 3}
   monsterChaseClip: {fileID: 8300000, guid: 448abe687ce09de47b4bdd5effa93a96, type: 3}
   daySuccessClip: {fileID: 8300000, guid: 01a39061bec7bb24c955e616f51d1289, type: 3}
@@ -3747,7 +3747,7 @@ MonoBehaviour:
   villageMusicClip: {fileID: 8300000, guid: 8987cf16a6e3214448e044ce50d85443, type: 3}
   pickupVolume: 1
   hitVolume: 1
-  netSwingVolume: 0.48
+  netSwingVolume: 0.49
   tranquilizerShotVolume: 0.9
   monsterChaseVolume: 0.56
   daySuccessVolume: 0.4

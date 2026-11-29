@@ -16,7 +16,7 @@ using UnityEngine;
 /// Tools > Animals > Build Goose Prefab: 이미 잘라 둔 시트로 거위 프리팹을 만든다(시트는 다시 자르지 않는다).
 /// 고양이 프리팹(AnimalFlee)을 복사해 행동 스크립트만 AnimalGoose로 바꾸고(TurtleAssetBuilder와 같은 방식), 프레임/충돌체/소리를 채운 뒤
 /// GameBalanceConfig.goosePrefab에 연결한다. 프레임은 대기 0, 걷기 0~7(Goose_Idle 행), 도주 16~23(Goose_FlyFlap 행), 수면 48(Goose_Down).
-/// 소리는 피격(animal_goose_hit.mp3)과 날아오를 때(animal_goose_fly.mp3, 앞 0.8초만) 두 가지이고, 파일이 없으면 그 필드는 비워 둔다.
+/// 소리는 피격(Animals/goose_hit_honk.ogg)과 날아오를 때(animal_goose_fly.mp3 앞 0.8초 + 함께 재생하는 날갯짓 Animals/goose_fly_wings.ogg)이고, 파일이 없으면 그 필드는 비워 둔다.
 /// 거위는 줍기 소리가 없다(AnimalRescue.playPickupSound 끔). 다시 실행하면 프리팹을 새로 만든다.
 /// batchmode: -executeMethod GooseAssetBuilder.BuildPrefabBatch
 /// </summary>
@@ -30,8 +30,10 @@ public static class GooseAssetBuilder
     private const string PrefabPath = "Assets/Prefabs/Animals/AnimalGoose.prefab";
     private const string ConfigPath = "Assets/Settings/GameBalanceConfig.asset";
     private const string GooseScriptPath = "Assets/Scripts/Animals/AnimalGoose.cs";
-    private const string HitClipPath = "Assets/Audio/animal_goose_hit.mp3";
+    private const string HitClipPath = "Assets/Audio/Animals/goose_hit_honk.ogg";
     private const string FlyClipPath = "Assets/Audio/animal_goose_fly.mp3";
+    private const string FlyLayerClipPath = "Assets/Audio/Animals/goose_fly_wings.ogg";
+    private const float FlySoundVolume = 0.95f; // 날아오를 때 소리와 날갯짓을 둘 다 이 볼륨으로 겹쳐, 합친 크기가 옛 소리 하나(볼륨 1)와 같게 한다
     private const float FlySoundEndTime = 0.8f; // 날아오를 때 소리는 파일 앞 0.8초만 재생한다
     private const float ColliderRadius = 0.22f; // 로컬 단위(스케일 2.02 전) - 선 몸통이 칸 가운데 14x13px
 
@@ -160,6 +162,7 @@ public static class GooseAssetBuilder
 
         AudioClip hitClip = AssetDatabase.LoadAssetAtPath<AudioClip>(HitClipPath);
         AudioClip flyClip = AssetDatabase.LoadAssetAtPath<AudioClip>(FlyClipPath);
+        AudioClip flyLayerClip = AssetDatabase.LoadAssetAtPath<AudioClip>(FlyLayerClipPath);
         if (hitClip == null) Debug.Log($"[GooseAssetBuilder] {HitClipPath} 없음 - 피격 소리 필드를 비워 둔다.");
         if (flyClip == null) Debug.Log($"[GooseAssetBuilder] {FlyClipPath} 없음 - 날아오를 때 소리 필드를 비워 둔다.");
 
@@ -189,6 +192,10 @@ public static class GooseAssetBuilder
             goose.FindProperty("flySound.playSegment").boolValue = true;
             goose.FindProperty("flySound.startTime").floatValue = 0f;
             goose.FindProperty("flySound.endTime").floatValue = FlySoundEndTime;
+            goose.FindProperty("flySound.volume").floatValue = FlySoundVolume;
+            goose.FindProperty("flyLayerSound.clip").objectReferenceValue = flyLayerClip;
+            goose.FindProperty("flyLayerSound.volume").floatValue = FlySoundVolume;
+            goose.FindProperty("flyLayerSound.playSegment").boolValue = false;
             SetArray(goose.FindProperty("downFrames"), frames.Skip(40).Take(8).ToArray());
             goose.ApplyModifiedPropertiesWithoutUndo();
 

@@ -29,6 +29,8 @@ public class AnimalGoose : AnimalFlee, IAnimalWeightRange
     [SerializeField] private GooseSound hitSound = new GooseSound();
     [Tooltip("도주를 시작할 때(날아오를 때) 한 번 재생한다. playSegment를 켜면 startTime~endTime 구간만 재생한다(파일이 더 짧으면 파일 끝까지).")]
     [SerializeField] private GooseSound flySound = new GooseSound { playSegment = true, startTime = 0f, endTime = 0.8f };
+    [Tooltip("flySound와 같은 순간에 겹쳐 재생하는 날갯짓 소리. 둘을 합친 크기가 flySound 하나일 때와 비슷하도록 두 볼륨을 함께 낮춰 둔다. 비워 두면 flySound만 난다.")]
+    [SerializeField] private GooseSound flyLayerSound = new GooseSound();
 
     // AnimalTurtle의 ShellSound, AnimalRescue의 픽업음 설정(pickupSound/Volume/playPickupSoundSegment/StartTime/EndTime)과 같은 모양.
     [System.Serializable]
@@ -139,6 +141,7 @@ public class AnimalGoose : AnimalFlee, IAnimalWeightRange
 
         FlyCount++;
         flySound.Play();
+        flyLayerSound.Play();
         EmitSoundEvent();
     }
 

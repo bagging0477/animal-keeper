@@ -74,7 +74,7 @@ public class AudioManager : MonoBehaviour
     [Header("클립별 볼륨 보정 (원본 파일 음량 차이 보정용)")]
     [SerializeField, Range(0f, 1f)] private float pickupVolume = 1f; // handleSmallLeather 파일을 +9.1dB 키워 볼륨 1에서 약 -19dB
     [SerializeField, Range(0f, 1f)] private float hitVolume = 1f;
-    [SerializeField, Range(0f, 1f)] private float netSwingVolume = 0.48f;
+    [SerializeField, Range(0f, 1f)] private float netSwingVolume = 0.49f;
     [SerializeField, Range(0f, 1f)] private float tranquilizerShotVolume = 0.9f;
     [SerializeField, Range(0f, 1f)] private float monsterChaseVolume = 0.56f;
     [SerializeField, Range(0f, 1f)] private float daySuccessVolume = 0.4f;

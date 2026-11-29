@@ -166,17 +166,23 @@ MonoBehaviour:
     m_Bits: 4294967295
   minMovingSpeed: 0.05
   hitSound:
-    clip: {fileID: 8300000, guid: 253af672e6d5cc048965bd59801a7b38, type: 3}
+    clip: {fileID: 8300000, guid: 8cda69738aab421d8d5b854e53a52823, type: 3}
     volume: 1
     playSegment: 0
     startTime: 0
     endTime: 1
   flySound:
     clip: {fileID: 8300000, guid: f82bf3101acb4314f9291f6b5ea6bd61, type: 3}
-    volume: 1
+    volume: 0.95
     playSegment: 1
     startTime: 0
     endTime: 0.8
+  flyLayerSound:
+    clip: {fileID: 8300000, guid: 6ea736db08c74fb39e5096a7a75354dc, type: 3}
+    volume: 0.95
+    playSegment: 0
+    startTime: 0
+    endTime: 1
   downFrames:
   - {fileID: -8141919227879365361, guid: ef45a3b829e1ccf45a4d533513e0bda6, type: 3}
   - {fileID: -3252436058574046933, guid: ef45a3b829e1ccf45a4d533513e0bda6, type: 3}

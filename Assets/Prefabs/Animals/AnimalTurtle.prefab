@@ -129,7 +129,7 @@ MonoBehaviour:
   interactionRange: 1.8
   minWeight: 1
   maxWeight: 10
-  pickupSound: {fileID: 8300000, guid: 7599da782cdad044784c329890ed4fc9, type: 3}
+  pickupSound: {fileID: 8300000, guid: 198cd52ebfed4e6fa1470eff29155d5b, type: 3}
   pickupSoundVolume: 0.48
   playPickupSoundSegment: 1
   pickupSoundStartTime: 0
@@ -179,13 +179,13 @@ MonoBehaviour:
   hiddenMessage: "\uAC70\uBD81\uC774\uAC00 \uB4F1\uAECD\uC9C8 \uC18D\uC5D0 \uC228\uC5C8\uC2B5\uB2C8\uB2E4"
   stunnedSprite: {fileID: 640754399, guid: e862a6ecc820d9742b0cdbe1b6c6e141, type: 3}
   hideSound:
-    clip: {fileID: 8300000, guid: ad65a35dfd5ec4748b1900b994b6c084, type: 3}
+    clip: {fileID: 8300000, guid: ede85aa9b35e40a59a016d4eab20273e, type: 3}
     volume: 0.58
     playSegment: 0
     startTime: 0
     endTime: 1
   emergeSound:
-    clip: {fileID: 8300000, guid: ad65a35dfd5ec4748b1900b994b6c084, type: 3}
+    clip: {fileID: 8300000, guid: ede85aa9b35e40a59a016d4eab20273e, type: 3}
     volume: 0.58
     playSegment: 0
     startTime: 0
